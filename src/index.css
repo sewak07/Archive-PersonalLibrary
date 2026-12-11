@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, Cambria, "Times New Roman", serif;
+    --font-sans: "Plus Jakarta Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+
+    --bg-canvas: #faf8f4;
+    --bg-surface: #ffffff;
+    --bg-subtle: #f3efe7;
+    --border-soft: #eae6dd;
+    --text-primary: #26241f;
+    --text-secondary: #68645c;
+    --text-muted: #938e84;
+    --accent: #a65e3b;
+    --accent-hover: #8d4d2f;
+  }
+
+  .dark {
+    --bg-canvas: #161513;
+    --bg-surface: #201e1b;
+    --bg-subtle: #292622;
+    --border-soft: #312e29;
+    --text-primary: #efeae2;
+    --text-secondary: #b5afa4;
+    --text-muted: #847e73;
+    --accent: #c8764f;
+    --accent-hover: #d88964;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  .font-serif {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Subtle warm scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(147, 142, 132, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(147, 142, 132, 0.55);
+}
+
+/* React-PDF overrides for clean presentation */
+.react-pdf__Page__canvas {
+  margin: 0 auto;
+  display: block;
+  border-radius: 4px;
+}
+
+.react-pdf__Page__textContent {
+  user-select: text;
+}
