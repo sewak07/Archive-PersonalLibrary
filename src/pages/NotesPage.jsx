@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { NavLink, useSearchParams } from "react-router-dom";
-import { motion } from "motion/react";
 import {
   NotebookPen,
   Plus,
@@ -38,7 +37,7 @@ function NoteEditor({ note, documents, onRequestDelete }) {
       : ""
   );
   const [draftContent, setDraftContent] = useState(() => note.content || "");
-  const [saveState, setSaveState] = useState("idle"); // "idle" | "saving" | "saved"
+  const [saveState, setSaveState] = useState("idle");
   const dirtyRef = useRef(false);
 
   useEffect(() => {
@@ -73,9 +72,9 @@ function NoteEditor({ note, documents, onRequestDelete }) {
   }
 
   return (
-    <div className="rounded-2xl border border-[#eae6dd] bg-white p-5 sm:p-6 dark:border-[#312e29] dark:bg-[#201e1b]">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#f0ece3] pb-4 dark:border-[#2c2924]">
-        <div className="flex items-center gap-2 text-xs text-[#938e84]">
+    <div className="flex h-full flex-col p-5 sm:p-6">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-default)] pb-3.5">
+        <div className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
           {saveState === "saving" ? (
             <>
               <LoaderCircle size={13} className="animate-spin" />
@@ -83,10 +82,8 @@ function NoteEditor({ note, documents, onRequestDelete }) {
             </>
           ) : saveState === "saved" ? (
             <>
-              <Check size={13} className="text-emerald-600" />
-              <span className="text-emerald-700 dark:text-emerald-400">
-                Saved locally
-              </span>
+              <Check size={13} className="text-[var(--success)]" />
+              <span className="text-[var(--success)]">Saved locally</span>
             </>
           ) : (
             <span>Updated {formatRelativeDate(note.updatedAt)}</span>
@@ -101,9 +98,9 @@ function NoteEditor({ note, documents, onRequestDelete }) {
                   ? `/reader/${draftPdfId}?page=${draftPage}`
                   : `/reader/${draftPdfId}`
               }
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#eae6dd] bg-[#faf8f4] px-3 py-1.5 text-xs font-medium text-[#26241f] transition hover:border-[#a65e3b] hover:text-[#a65e3b] dark:border-[#34302a] dark:bg-[#191715] dark:text-[#efeae2]"
+              className="btn-secondary h-8 px-3 text-xs"
             >
-              <BookOpen size={14} />
+              <BookOpen size={13} />
               Open PDF
             </NavLink>
           )}
@@ -111,33 +108,33 @@ function NoteEditor({ note, documents, onRequestDelete }) {
           <button
             type="button"
             onClick={() => onRequestDelete(note)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-red-200 px-3 py-1.5 text-xs font-medium text-red-600 transition hover:bg-red-50 dark:border-red-900/50 dark:text-red-400 dark:hover:bg-red-950/40"
+            className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] px-2.5 text-xs font-medium text-[var(--danger)] transition-colors hover:border-red-200 hover:bg-red-50 dark:hover:border-red-900/50 dark:hover:bg-red-950/30"
           >
-            <Trash2 size={14} />
+            <Trash2 size={13} />
             Delete
           </button>
         </div>
       </div>
 
-      <div className="space-y-4">
+      <div className="flex flex-1 flex-col space-y-4">
         <input
           type="text"
           value={draftTitle}
           onChange={(e) => updateField(setDraftTitle)(e.target.value)}
-          placeholder="Note title..."
+          placeholder="Note title"
           aria-label="Note title"
-          className="w-full border-none bg-transparent font-serif text-2xl font-medium text-[#26241f] outline-none placeholder:text-[#938e84] dark:text-[#efeae2]"
+          className="w-full border-none bg-transparent font-serif text-2xl font-medium text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
         />
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div>
-            <label className="mb-1 block text-xs font-medium text-[#68645c] dark:text-[#b5afa4]">
+            <label className="mb-1 block text-xs font-medium text-[var(--text-secondary)]">
               Category
             </label>
             <select
               value={draftCategory}
               onChange={(e) => updateField(setDraftCategory)(e.target.value)}
-              className="w-full rounded-xl border border-[#e3ddd2] bg-[#faf8f4] px-3 py-2 text-xs font-medium text-[#26241f] outline-none focus:border-[#a65e3b] dark:border-[#34302a] dark:bg-[#191715] dark:text-[#efeae2]"
+              className="input-field h-9 text-xs"
             >
               {PDF_CATEGORIES.map((cat) => (
                 <option key={cat} value={cat}>
@@ -148,8 +145,8 @@ function NoteEditor({ note, documents, onRequestDelete }) {
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-[#68645c] dark:text-[#b5afa4]">
-              Linked PDF (optional)
+            <label className="mb-1 block text-xs font-medium text-[var(--text-secondary)]">
+              Linked PDF
             </label>
             <select
               value={draftPdfId}
@@ -160,9 +157,9 @@ function NoteEditor({ note, documents, onRequestDelete }) {
                 setDraftPdfId(nextPdfId);
                 if (!nextPdfId) setDraftPage("");
               }}
-              className="w-full rounded-xl border border-[#e3ddd2] bg-[#faf8f4] px-3 py-2 text-xs font-medium text-[#26241f] outline-none focus:border-[#a65e3b] dark:border-[#34302a] dark:bg-[#191715] dark:text-[#efeae2]"
+              className="input-field h-9 text-xs"
             >
-              <option value="">General note (no PDF)</option>
+              <option value="">None (general note)</option>
               {documents.map((doc) => (
                 <option key={doc.id} value={String(doc.id)}>
                   {doc.title || doc.name}
@@ -172,8 +169,8 @@ function NoteEditor({ note, documents, onRequestDelete }) {
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-[#68645c] dark:text-[#b5afa4]">
-              Page Number (optional)
+            <label className="mb-1 block text-xs font-medium text-[var(--text-secondary)]">
+              Page Number
             </label>
             <input
               type="number"
@@ -181,22 +178,22 @@ function NoteEditor({ note, documents, onRequestDelete }) {
               disabled={!draftPdfId}
               value={draftPage}
               onChange={(e) => updateField(setDraftPage)(e.target.value)}
-              placeholder={draftPdfId ? "e.g. 14" : "Select PDF first"}
-              className="w-full rounded-xl border border-[#e3ddd2] bg-[#faf8f4] px-3 py-2 text-xs text-[#26241f] outline-none focus:border-[#a65e3b] disabled:opacity-50 dark:border-[#34302a] dark:bg-[#191715] dark:text-[#efeae2]"
+              placeholder={draftPdfId ? "Optional" : "Select PDF"}
+              className="input-field h-9 text-xs"
             />
           </div>
         </div>
 
-        <div>
-          <label className="mb-1 block text-xs font-medium text-[#68645c] dark:text-[#b5afa4]">
-            Notes
+        <div className="flex flex-1 flex-col">
+          <label className="mb-1 block text-xs font-medium text-[var(--text-secondary)]">
+            Content
           </label>
           <textarea
-            rows={13}
+            rows={12}
             value={draftContent}
             onChange={(e) => updateField(setDraftContent)(e.target.value)}
-            placeholder="Write thoughts, excerpts, or study notes..."
-            className="w-full rounded-xl border border-[#e3ddd2] bg-[#faf8f4] p-4 text-sm leading-relaxed text-[#26241f] outline-none transition focus:border-[#a65e3b] dark:border-[#34302a] dark:bg-[#191715] dark:text-[#efeae2]"
+            placeholder="Write study notes, key takeaways, or quotes..."
+            className="textarea-field flex-1"
           />
         </div>
       </div>
@@ -288,89 +285,95 @@ export default function NotesPage() {
   }
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 6 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.2 }}
-      className="space-y-6"
-    >
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+    <div className="space-y-6">
+      <div className="flex flex-col justify-between gap-4 border-b border-[var(--border-default)] pb-5 sm:flex-row sm:items-end">
         <div>
-          <h1 className="font-serif text-3xl font-medium tracking-tight text-[#26241f] sm:text-4xl dark:text-[#efeae2]">
+          <h1 className="font-serif text-3xl font-medium tracking-tight text-[var(--text-primary)]">
             Notes
           </h1>
-          <p className="mt-1.5 text-sm text-[#68645c] dark:text-[#b5afa4]">
-            Capture reading insights, summaries, and page-specific study notes. Changes auto-save locally.
+          <p className="mt-1 text-sm text-[var(--text-secondary)]">
+            Write and organize study notes linked to your PDFs. Changes save automatically.
           </p>
         </div>
 
         <button
           type="button"
           onClick={handleCreateNote}
-          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#a65e3b] px-4 py-2.5 text-sm font-medium text-white shadow-xs transition hover:bg-[#8d4d2f] dark:bg-[#c8764f] dark:hover:bg-[#b56640]"
+          className="btn-primary shrink-0"
         >
           <Plus size={16} />
           New Note
         </button>
       </div>
 
-      <div className="flex flex-col gap-3 rounded-2xl border border-[#eae6dd] bg-white p-4 sm:flex-row sm:items-center sm:justify-between dark:border-[#312e29] dark:bg-[#201e1b]">
-        <div className="relative flex-1 max-w-md">
+      {/* Filters */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="relative w-full sm:w-64">
           <Search
             size={15}
-            className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-[#938e84]"
+            className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-[var(--text-muted)]"
           />
           <input
             type="search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search notes or linked PDFs..."
-            className="w-full rounded-xl border border-[#e3ddd2] bg-[#faf8f4] py-2 pr-3 pl-9 text-sm text-[#26241f] placeholder-[#938e84] outline-none focus:border-[#a65e3b] dark:border-[#34302a] dark:bg-[#191715] dark:text-[#efeae2]"
+            placeholder="Search notes..."
+            className="input-field h-9 pl-9 text-xs sm:text-sm"
           />
         </div>
 
-        <div className="flex flex-wrap gap-1.5">
-          {["All", ...PDF_CATEGORIES].map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setCategoryFilter(cat)}
-              className={`rounded-full px-3 py-1 text-xs font-medium transition ${
-                categoryFilter === cat
-                  ? "bg-[#a65e3b] text-white dark:bg-[#c8764f]"
-                  : "bg-[#f5f2eb] text-[#68645c] hover:bg-[#ebe5da] dark:bg-[#292622] dark:text-[#b5afa4]"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+        <div
+          role="tablist"
+          aria-label="Filter notes by category"
+          className="inline-flex w-fit rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)] p-0.5"
+        >
+          {["All", ...PDF_CATEGORIES].map((cat) => {
+            const active = categoryFilter === cat;
+            return (
+              <button
+                key={cat}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setCategoryFilter(cat)}
+                className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
+                  active
+                    ? "bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs"
+                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                {cat}
+              </button>
+            );
+          })}
         </div>
       </div>
 
       {loading ? (
-        <div className="flex items-center justify-center py-20 text-[#68645c]">
-          <LoaderCircle size={22} className="mr-3 animate-spin" />
+        <div className="flex items-center justify-center py-20 text-[var(--text-secondary)]">
+          <LoaderCircle size={20} className="mr-2.5 animate-spin" />
           <span className="text-sm">Loading notes...</span>
         </div>
       ) : notes.length === 0 ? (
         <EmptyState
           icon={NotebookPen}
           title="No notes yet"
-          description="Create standalone study notes or link notes directly to a PDF and page number."
+          description="Create standalone study notes or link notes to a specific PDF and page."
           action={
             <button
               type="button"
               onClick={handleCreateNote}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#a65e3b] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#8d4d2f] dark:bg-[#c8764f]"
+              className="btn-primary"
             >
-              <Plus size={16} />
-              Write Your First Note
+              <Plus size={15} />
+              New Note
             </button>
           }
         />
       ) : (
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-          <div className="space-y-2.5 lg:col-span-4">
+        <div className="surface-card grid grid-cols-1 divide-y divide-[var(--border-default)] overflow-hidden lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+          {/* Note List */}
+          <div className="max-h-[420px] divide-y divide-[var(--border-default)] overflow-y-auto lg:col-span-4 lg:max-h-[640px]">
             {filteredNotes.length > 0 ? (
               filteredNotes.map((note) => {
                 const isSelected = note.id === effectiveSelectedId;
@@ -385,31 +388,31 @@ export default function NotesPage() {
                         { replace: true }
                       );
                     }}
-                    className={`w-full rounded-2xl border p-4 text-left transition ${
+                    className={`w-full px-4 py-3.5 text-left transition-colors ${
                       isSelected
-                        ? "border-[#a65e3b] bg-white shadow-xs dark:border-[#c8764f] dark:bg-[#24211d]"
-                        : "border-[#eae6dd] bg-white/75 hover:border-[#d5cebf] hover:bg-white dark:border-[#312e29] dark:bg-[#201e1b] dark:hover:bg-[#24211d]"
+                        ? "bg-[var(--bg-subtle)]"
+                        : "hover:bg-[var(--bg-subtle)]/50"
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="rounded-full bg-[#f3e7dc] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#8d4d2f] dark:bg-[#2d221b] dark:text-[#d88964]">
+                    <div className="flex items-center justify-between gap-2 text-[11px]">
+                      <span className="font-medium text-[var(--accent)]">
                         {note.category || "Learning"}
                       </span>
-                      <span className="text-[11px] text-[#938e84]">
+                      <span className="text-[var(--text-muted)]">
                         {formatRelativeDate(note.updatedAt)}
                       </span>
                     </div>
-                    <h2 className="mt-2 truncate font-serif text-base font-medium text-[#26241f] dark:text-[#efeae2]">
+                    <h2 className="mt-1 truncate font-serif text-base font-medium text-[var(--text-primary)]">
                       {note.title || "Untitled Note"}
                     </h2>
                     {note.documentTitle && (
-                      <p className="mt-1 truncate text-[11px] font-medium text-[#a65e3b] dark:text-[#c8764f]">
+                      <p className="mt-0.5 truncate text-[11px] text-[var(--text-secondary)]">
                         {note.documentTitle}
                         {note.pageNumber ? ` • p. ${note.pageNumber}` : ""}
                       </p>
                     )}
                     {note.content && (
-                      <p className="mt-1.5 line-clamp-2 text-xs text-[#68645c] dark:text-[#b5afa4]">
+                      <p className="mt-1 line-clamp-2 text-xs text-[var(--text-muted)]">
                         {note.content}
                       </p>
                     )}
@@ -417,12 +420,13 @@ export default function NotesPage() {
                 );
               })
             ) : (
-              <div className="rounded-2xl border border-dashed border-[#dfd9ce] p-6 text-center text-sm text-[#938e84] dark:border-[#312e29]">
+              <p className="p-6 text-center text-sm text-[var(--text-muted)]">
                 No notes match your search.
-              </div>
+              </p>
             )}
           </div>
 
+          {/* Note Editor */}
           <div className="lg:col-span-8">
             {activeNote ? (
               <NoteEditor
@@ -432,8 +436,8 @@ export default function NotesPage() {
                 onRequestDelete={setNoteToDelete}
               />
             ) : (
-              <div className="flex h-64 items-center justify-center rounded-2xl border border-dashed border-[#e2ddd2] text-sm text-[#938e84] dark:border-[#312e29]">
-                Select a note from the list or create a new one.
+              <div className="flex h-64 items-center justify-center text-sm text-[var(--text-muted)]">
+                Select a note or create a new one.
               </div>
             )}
           </div>
@@ -444,11 +448,11 @@ export default function NotesPage() {
         open={Boolean(noteToDelete)}
         destructive
         title="Delete note?"
-        description={`Are you sure you want to delete "${noteToDelete?.title || "this note"}"? This cannot be undone.`}
+        description={`Are you sure you want to delete "${noteToDelete?.title || "this note"}"? This action cannot be undone.`}
         confirmLabel="Delete Note"
         onConfirm={handleDeleteConfirmed}
         onCancel={() => setNoteToDelete(null)}
       />
-    </motion.div>
+    </div>
   );
 }

@@ -150,9 +150,9 @@ function AddPdfModalContent({
           type: "success",
           title:
             saved.length === 1
-              ? `"${saved[0].title}" added to your library`
-              : `${saved.length} PDFs added to your library`,
-          description: "Stored locally in IndexedDB for offline reading.",
+              ? `Added "${saved[0].title}"`
+              : `Added ${saved.length} PDFs`,
+          description: "Stored locally in IndexedDB.",
         });
         closeUploadModal();
       }
@@ -172,42 +172,42 @@ function AddPdfModalContent({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-3 backdrop-blur-[2px] sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-3 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="add-pdf-modal-title"
     >
-      <div className="flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#eae6dd] bg-white shadow-2xl dark:border-[#312e29] dark:bg-[#201e1b]">
+      <div className="flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] shadow-xl">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#eae6dd] px-5 py-4 sm:px-7 dark:border-[#312e29]">
+        <div className="flex items-center justify-between border-b border-[var(--border-default)] px-6 py-4">
           <div>
             <h2
               id="add-pdf-modal-title"
-              className="font-serif text-2xl font-medium text-[#26241f] dark:text-[#efeae2]"
+              className="font-serif text-xl font-medium text-[var(--text-primary)]"
             >
-              Add PDFs to Library
+              Add PDFs
             </h2>
-            <p className="mt-0.5 text-xs text-[#68645c] dark:text-[#b5afa4]">
-              Files are saved privately in your browser&apos;s IndexedDB and work offline.
+            <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
+              Documents are stored locally on your device for offline access.
             </p>
           </div>
           <button
             type="button"
             onClick={closeUploadModal}
             disabled={uploading}
-            className="rounded-lg p-2 text-[#938e84] transition hover:bg-[#f3efe7] hover:text-[#26241f] disabled:opacity-50 dark:hover:bg-[#292622] dark:hover:text-[#efeae2]"
+            className="rounded-md p-1.5 text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] disabled:opacity-50"
             aria-label="Close upload modal"
           >
-            <X size={20} />
+            <X size={18} />
           </button>
         </div>
 
-        {/* Scrollable body */}
         <form
           onSubmit={handleSaveAll}
           className="flex flex-1 flex-col overflow-hidden"
         >
-          <div className="flex-1 space-y-5 overflow-y-auto px-5 py-5 sm:px-7">
+          <div className="flex-1 space-y-5 overflow-y-auto px-6 py-5">
+            {/* Dropzone */}
             <div
               onDragEnter={(e) => {
                 e.preventDefault();
@@ -231,10 +231,10 @@ function AddPdfModalContent({
                   fileInputRef.current?.click();
                 }
               }}
-              className={`flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-8 text-center transition ${
+              className={`flex cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed px-6 py-7 text-center transition-colors ${
                 dragActive
-                  ? "border-[#a65e3b] bg-[#f7efe9] dark:border-[#c8764f] dark:bg-[#2b211b]"
-                  : "border-[#dcd6ca] bg-[#faf8f4] hover:border-[#a65e3b]/70 hover:bg-[#f5f1ea] dark:border-[#38342e] dark:bg-[#191715] dark:hover:border-[#c8764f]/60"
+                  ? "border-[var(--accent)] bg-[var(--accent-soft)]"
+                  : "border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:border-[var(--accent)]"
               }`}
             >
               <input
@@ -248,25 +248,25 @@ function AddPdfModalContent({
                   e.target.value = "";
                 }}
               />
-              <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#f2e8df] text-[#a65e3b] dark:bg-[#2d231c] dark:text-[#c8764f]">
-                <Upload size={22} />
+              <div className="mb-2.5 flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--accent)]">
+                <Upload size={18} />
               </div>
-              <p className="text-sm font-medium text-[#26241f] dark:text-[#efeae2]">
+              <p className="text-sm font-medium text-[var(--text-primary)]">
                 Drop PDF files here, or{" "}
-                <span className="text-[#a65e3b] underline underline-offset-2 dark:text-[#c8764f]">
-                  browse from your device
+                <span className="text-[var(--accent)] underline underline-offset-2">
+                  browse device
                 </span>
               </p>
-              <p className="mt-1 text-xs text-[#938e84]">
-                Select one or multiple `.pdf` documents (up to 250 MB per file)
+              <p className="mt-1 text-xs text-[var(--text-muted)]">
+                Select one or more .pdf files (up to 250 MB each)
               </p>
             </div>
 
             {validationErrors.length > 0 && (
-              <div className="rounded-xl border border-red-200 bg-red-50 p-3.5 text-sm text-red-700 dark:border-red-900/60 dark:bg-red-950/35 dark:text-red-300">
-                <div className="flex items-start gap-2.5">
-                  <AlertCircle size={18} className="mt-0.5 shrink-0" />
-                  <ul className="space-y-1 text-xs sm:text-sm">
+              <div className="rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-[var(--danger)] dark:border-red-900/50 dark:bg-red-950/30">
+                <div className="flex items-start gap-2">
+                  <AlertCircle size={15} className="mt-0.5 shrink-0" />
+                  <ul className="space-y-1">
                     {validationErrors.map((err, idx) => (
                       <li key={idx}>{err}</li>
                     ))}
@@ -276,23 +276,23 @@ function AddPdfModalContent({
             )}
 
             {uploading && progress && (
-              <div className="rounded-xl border border-[#eae6dd] bg-[#faf8f4] p-4 dark:border-[#312e29] dark:bg-[#191715]">
-                <div className="mb-2 flex items-center justify-between text-xs font-medium text-[#26241f] dark:text-[#efeae2]">
+              <div className="rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)] p-3.5">
+                <div className="mb-2 flex items-center justify-between text-xs font-medium text-[var(--text-primary)]">
                   <span className="flex items-center gap-2 truncate">
                     <LoaderCircle
-                      size={15}
-                      className="animate-spin text-[#a65e3b] dark:text-[#c8764f]"
+                      size={14}
+                      className="animate-spin text-[var(--accent)]"
                     />
                     Saving {progress.current} of {progress.total}:{" "}
-                    <span className="truncate font-normal text-[#68645c] dark:text-[#b5afa4]">
+                    <span className="truncate font-normal text-[var(--text-secondary)]">
                       {progress.currentTitle}
                     </span>
                   </span>
-                  <span>{progress.percentage}%</span>
+                  <span className="tabular-nums">{progress.percentage}%</span>
                 </div>
-                <div className="h-2 overflow-hidden rounded-full bg-[#e8e2d7] dark:bg-[#2f2c27]">
+                <div className="h-1.5 overflow-hidden rounded-full bg-[var(--border-default)]">
                   <div
-                    className="h-full rounded-full bg-[#a65e3b] transition-all duration-300 dark:bg-[#c8764f]"
+                    className="h-full rounded-full bg-[var(--accent)] transition-[width] duration-200"
                     style={{ width: `${progress.percentage}%` }}
                   />
                 </div>
@@ -302,20 +302,22 @@ function AddPdfModalContent({
             {queuedItems.length > 0 && (
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#68645c] dark:text-[#b5afa4]">
-                    Selected Files ({queuedItems.length} •{" "}
-                    {formatFileSize(totalQueueSize)})
+                  <p className="text-xs font-medium tabular-nums text-[var(--text-secondary)]">
+                    {queuedItems.length} file{queuedItems.length > 1 ? "s" : ""} selected •{" "}
+                    {formatFileSize(totalQueueSize)}
                   </p>
                   {queuedItems.length > 1 && (
-                    <div className="flex items-center gap-1.5 text-xs">
-                      <span className="text-[#938e84]">Set all category:</span>
+                    <div className="flex items-center gap-1 text-xs">
+                      <span className="mr-1 text-[var(--text-muted)]">
+                        Set all:
+                      </span>
                       {PDF_CATEGORIES.map((cat) => (
                         <button
                           key={cat}
                           type="button"
                           disabled={uploading}
                           onClick={() => applyCategoryToAll(cat)}
-                          className="rounded-md border border-[#eae6dd] px-2 py-1 text-xs text-[#68645c] transition hover:border-[#a65e3b] hover:text-[#a65e3b] dark:border-[#312e29] dark:text-[#b5afa4]"
+                          className="rounded border border-[var(--border-default)] px-2 py-0.5 text-xs text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
                         >
                           {cat}
                         </button>
@@ -328,18 +330,18 @@ function AddPdfModalContent({
                   {queuedItems.map((item, idx) => (
                     <div
                       key={item.localId}
-                      className="rounded-xl border border-[#eae6dd] bg-[#faf8f4]/70 p-4 dark:border-[#312e29] dark:bg-[#191715]"
+                      className="rounded-lg border border-[var(--border-default)] bg-[var(--bg-canvas)] p-4"
                     >
-                      <div className="mb-3 flex items-center justify-between gap-3 border-b border-[#eae6dd] pb-3 dark:border-[#2e2b26]">
+                      <div className="mb-3.5 flex items-center justify-between gap-3 border-b border-[var(--border-default)] pb-3">
                         <div className="flex min-w-0 items-center gap-2.5">
-                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#f2e8df] text-[#a65e3b] dark:bg-[#2d231c] dark:text-[#c8764f]">
-                            <FileText size={18} />
+                          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--accent)]">
+                            <FileText size={16} />
                           </div>
                           <div className="min-w-0">
-                            <p className="truncate text-sm font-medium text-[#26241f] dark:text-[#efeae2]">
+                            <p className="truncate text-sm font-medium text-[var(--text-primary)]">
                               {item.file.name}
                             </p>
-                            <p className="text-xs text-[#938e84]">
+                            <p className="text-xs tabular-nums text-[var(--text-muted)]">
                               #{idx + 1} • {formatFileSize(item.file.size)}
                             </p>
                           </div>
@@ -348,18 +350,19 @@ function AddPdfModalContent({
                           type="button"
                           onClick={() => removeItem(item.localId)}
                           disabled={uploading}
-                          className="rounded-lg p-1.5 text-[#938e84] transition hover:bg-red-50 hover:text-red-600 disabled:opacity-40 dark:hover:bg-red-950/40 dark:hover:text-red-400"
+                          className="rounded-md p-1.5 text-[var(--text-muted)] transition-colors hover:bg-red-50 hover:text-[var(--danger)] disabled:opacity-40 dark:hover:bg-red-950/30"
                           title="Remove from upload queue"
                           aria-label={`Remove ${item.file.name}`}
                         >
-                          <Trash2 size={16} />
+                          <Trash2 size={15} />
                         </button>
                       </div>
 
                       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                         <div className="sm:col-span-2">
-                          <label className="mb-1 block text-xs font-medium text-[#68645c] dark:text-[#b5afa4]">
-                            Document Title <span className="text-[#a65e3b]">*</span>
+                          <label className="mb-1 block text-xs font-medium text-[var(--text-secondary)]">
+                            Document Title{" "}
+                            <span className="text-[var(--accent)]">*</span>
                           </label>
                           <input
                             type="text"
@@ -370,22 +373,27 @@ function AddPdfModalContent({
                               updateItem(item.localId, "title", e.target.value)
                             }
                             placeholder="Enter document title"
-                            className="w-full rounded-lg border border-[#dfd9ce] bg-white px-3 py-2 text-sm text-[#26241f] outline-none transition focus:border-[#a65e3b] dark:border-[#34302a] dark:bg-[#201e1b] dark:text-[#efeae2] dark:focus:border-[#c8764f]"
+                            className="input-field"
                           />
                         </div>
 
                         <div>
-                          <label className="mb-1 block text-xs font-medium text-[#68645c] dark:text-[#b5afa4]">
-                            Category <span className="text-[#a65e3b]">*</span>
+                          <label className="mb-1 block text-xs font-medium text-[var(--text-secondary)]">
+                            Category{" "}
+                            <span className="text-[var(--accent)]">*</span>
                           </label>
                           <select
                             required
                             disabled={uploading}
                             value={item.category}
                             onChange={(e) =>
-                              updateItem(item.localId, "category", e.target.value)
+                              updateItem(
+                                item.localId,
+                                "category",
+                                e.target.value
+                              )
                             }
-                            className="w-full rounded-lg border border-[#dfd9ce] bg-white px-3 py-2 text-sm text-[#26241f] outline-none transition focus:border-[#a65e3b] dark:border-[#34302a] dark:bg-[#201e1b] dark:text-[#efeae2] dark:focus:border-[#c8764f]"
+                            className="input-field"
                           >
                             {PDF_CATEGORIES.map((cat) => (
                               <option key={cat} value={cat}>
@@ -396,7 +404,7 @@ function AddPdfModalContent({
                         </div>
 
                         <div>
-                          <label className="mb-1 block text-xs font-medium text-[#68645c] dark:text-[#b5afa4]">
+                          <label className="mb-1 block text-xs font-medium text-[var(--text-secondary)]">
                             Author (optional)
                           </label>
                           <input
@@ -407,13 +415,13 @@ function AddPdfModalContent({
                               updateItem(item.localId, "author", e.target.value)
                             }
                             placeholder="e.g. Donald Knuth"
-                            className="w-full rounded-lg border border-[#dfd9ce] bg-white px-3 py-2 text-sm text-[#26241f] outline-none transition focus:border-[#a65e3b] dark:border-[#34302a] dark:bg-[#201e1b] dark:text-[#efeae2] dark:focus:border-[#c8764f]"
+                            className="input-field"
                           />
                         </div>
 
                         <div>
-                          <label className="mb-1 block text-xs font-medium text-[#68645c] dark:text-[#b5afa4]">
-                            Tags (comma-separated, optional)
+                          <label className="mb-1 block text-xs font-medium text-[var(--text-secondary)]">
+                            Tags (comma-separated)
                           </label>
                           <input
                             type="text"
@@ -423,12 +431,12 @@ function AddPdfModalContent({
                               updateItem(item.localId, "tags", e.target.value)
                             }
                             placeholder="e.g. algorithms, reference"
-                            className="w-full rounded-lg border border-[#dfd9ce] bg-white px-3 py-2 text-sm text-[#26241f] outline-none transition focus:border-[#a65e3b] dark:border-[#34302a] dark:bg-[#201e1b] dark:text-[#efeae2] dark:focus:border-[#c8764f]"
+                            className="input-field"
                           />
                         </div>
 
                         <div>
-                          <label className="mb-1 block text-xs font-medium text-[#68645c] dark:text-[#b5afa4]">
+                          <label className="mb-1 block text-xs font-medium text-[var(--text-secondary)]">
                             Description (optional)
                           </label>
                           <input
@@ -442,12 +450,12 @@ function AddPdfModalContent({
                                 e.target.value
                               )
                             }
-                            placeholder="Short note about this PDF"
-                            className="w-full rounded-lg border border-[#dfd9ce] bg-white px-3 py-2 text-sm text-[#26241f] outline-none transition focus:border-[#a65e3b] dark:border-[#34302a] dark:bg-[#201e1b] dark:text-[#efeae2] dark:focus:border-[#c8764f]"
+                            placeholder="Short description"
+                            className="input-field"
                           />
                         </div>
 
-                        <div className="sm:col-span-2 pt-1">
+                        <div className="pt-1 sm:col-span-2">
                           <CoverImageUpload
                             selectedFile={item.coverFile}
                             disabled={uploading}
@@ -467,34 +475,34 @@ function AddPdfModalContent({
             )}
           </div>
 
-          <div className="flex flex-col-reverse items-center justify-between gap-3 border-t border-[#eae6dd] bg-[#faf8f4] px-5 py-4 sm:flex-row sm:px-7 dark:border-[#312e29] dark:bg-[#191715]">
-            <p className="text-xs text-[#938e84]">
+          <div className="flex flex-col-reverse items-center justify-between gap-3 border-t border-[var(--border-default)] bg-[var(--bg-subtle)] px-6 py-3.5 sm:flex-row">
+            <p className="text-xs text-[var(--text-muted)]">
               {queuedItems.length > 0
-                ? `Ready to store ${queuedItems.length} PDF${queuedItems.length > 1 ? "s" : ""} locally`
-                : "Select at least one PDF to continue"}
+                ? `Ready to save ${queuedItems.length} PDF${queuedItems.length > 1 ? "s" : ""}`
+                : "Select at least one PDF to save"}
             </p>
-            <div className="flex w-full gap-2.5 sm:w-auto">
+            <div className="flex w-full gap-2 sm:w-auto">
               <button
                 type="button"
                 onClick={closeUploadModal}
                 disabled={uploading}
-                className="flex-1 rounded-xl border border-[#dfd9ce] bg-white px-4 py-2.5 text-sm font-medium text-[#68645c] transition hover:bg-[#f3efe7] disabled:opacity-50 sm:flex-none dark:border-[#34302a] dark:bg-[#201e1b] dark:text-[#b5afa4] dark:hover:bg-[#292622]"
+                className="btn-secondary flex-1 sm:flex-none"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={queuedItems.length === 0 || uploading}
-                className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#a65e3b] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#8d4d2f] disabled:cursor-not-allowed disabled:opacity-50 sm:flex-none dark:bg-[#c8764f] dark:hover:bg-[#b56640]"
+                className="btn-primary flex-1 sm:flex-none"
               >
                 {uploading ? (
                   <>
-                    <LoaderCircle size={16} className="animate-spin" />
+                    <LoaderCircle size={15} className="animate-spin" />
                     Saving...
                   </>
                 ) : (
                   <>
-                    <CheckCircle2 size={16} />
+                    <CheckCircle2 size={15} />
                     Save to Library
                   </>
                 )}

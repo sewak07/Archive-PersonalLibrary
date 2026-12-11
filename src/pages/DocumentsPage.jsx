@@ -1,5 +1,4 @@
 import { useMemo, useState } from "react";
-import { motion } from "motion/react";
 import {
   LayoutGrid,
   List,
@@ -25,7 +24,7 @@ import EmptyState from "../components/common/EmptyState.jsx";
 export default function DocumentsPage({
   fixedCategory = null,
   title = "All Documents",
-  subtitle = "Browse, organize, and open every PDF stored in your local reading room.",
+  subtitle = "Browse, organize, and open every PDF stored locally on your device.",
   defaultSort = "newest",
 }) {
   const { openUploadModal, showToast } = useApp();
@@ -124,24 +123,19 @@ export default function DocumentsPage({
   }
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 6 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.2 }}
-      className="space-y-6"
-    >
+    <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div className="flex flex-col justify-between gap-4 border-b border-[var(--border-default)] pb-5 sm:flex-row sm:items-end">
         <div>
-          <div className="flex items-center gap-3">
-            <h1 className="font-serif text-3xl font-medium tracking-tight text-[#26241f] sm:text-4xl dark:text-[#efeae2]">
+          <div className="flex items-baseline gap-2.5">
+            <h1 className="font-serif text-3xl font-medium tracking-tight text-[var(--text-primary)]">
               {title}
             </h1>
-            <span className="rounded-full border border-[#eae6dd] bg-white px-3 py-0.5 text-xs font-semibold text-[#68645c] dark:border-[#312e29] dark:bg-[#201e1b] dark:text-[#b5afa4]">
-              {filteredDocs.length}
+            <span className="text-sm font-medium tabular-nums text-[var(--text-muted)]">
+              ({filteredDocs.length})
             </span>
           </div>
-          <p className="mt-1.5 text-sm text-[#68645c] dark:text-[#b5afa4]">
+          <p className="mt-1 text-sm text-[var(--text-secondary)]">
             {subtitle}
           </p>
         </div>
@@ -149,108 +143,110 @@ export default function DocumentsPage({
         <button
           type="button"
           onClick={() => openUploadModal(fixedCategory || "Learning")}
-          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#a65e3b] px-4 py-2.5 text-sm font-medium text-white shadow-xs transition hover:bg-[#8d4d2f] dark:bg-[#c8764f] dark:hover:bg-[#b56640]"
+          className="btn-primary shrink-0"
         >
           <Plus size={16} />
           Add PDF
         </button>
       </div>
 
-      {/* Controls Bar */}
-      <div className="flex flex-col gap-3 rounded-2xl border border-[#eae6dd] bg-white p-4 dark:border-[#312e29] dark:bg-[#201e1b]">
-        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-          {/* Search */}
-          <div className="relative flex-1 max-w-md">
+      {/* Filter & View Controls */}
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="relative w-full sm:w-64">
             <Search
               size={15}
-              className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-[#938e84]"
+              className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-[var(--text-muted)]"
             />
             <input
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Filter by title, author, or tag..."
-              className="w-full rounded-xl border border-[#e3ddd2] bg-[#faf8f4] py-2 pr-3 pl-9 text-sm text-[#26241f] placeholder-[#938e84] outline-none transition focus:border-[#a65e3b] dark:border-[#34302a] dark:bg-[#191715] dark:text-[#efeae2] dark:focus:border-[#c8764f]"
+              className="input-field h-9 pl-9 text-xs sm:text-sm"
             />
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
-            {/* Sort */}
-            <div className="flex items-center gap-2 rounded-xl border border-[#e3ddd2] bg-[#faf8f4] px-3 py-1.5 dark:border-[#34302a] dark:bg-[#191715]">
-              <ArrowUpDown size={14} className="text-[#938e84]" />
-              <select
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value)}
-                aria-label="Sort documents"
-                className="bg-transparent text-xs font-medium text-[#26241f] outline-none dark:text-[#efeae2]"
-              >
-                <option value="newest">Newest first</option>
-                <option value="oldest">Oldest first</option>
-                <option value="alpha">Alphabetical (A–Z)</option>
-                <option value="size">File size (largest)</option>
-              </select>
+          {!fixedCategory && (
+            <div
+              role="tablist"
+              aria-label="Filter by category"
+              className="inline-flex w-fit rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)] p-0.5"
+            >
+              {["All", ...PDF_CATEGORIES].map((cat) => {
+                const active = selectedCategory === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setSelectedCategory(cat)}
+                    className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
+                      active
+                        ? "bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs"
+                        : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                );
+              })}
             </div>
-
-            {/* Grid / List View */}
-            <div className="flex rounded-xl border border-[#e3ddd2] bg-[#faf8f4] p-1 dark:border-[#34302a] dark:bg-[#191715]">
-              <button
-                type="button"
-                onClick={() => setViewMode("grid")}
-                className={`rounded-lg p-1.5 transition ${
-                  viewMode === "grid"
-                    ? "bg-white text-[#a65e3b] shadow-xs dark:bg-[#2a2621] dark:text-[#c8764f]"
-                    : "text-[#938e84] hover:text-[#26241f] dark:hover:text-[#efeae2]"
-                }`}
-                aria-label="Grid view"
-                title="Grid view"
-              >
-                <LayoutGrid size={16} />
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewMode("list")}
-                className={`rounded-lg p-1.5 transition ${
-                  viewMode === "list"
-                    ? "bg-white text-[#a65e3b] shadow-xs dark:bg-[#2a2621] dark:text-[#c8764f]"
-                    : "text-[#938e84] hover:text-[#26241f] dark:hover:text-[#efeae2]"
-                }`}
-                aria-label="List view"
-                title="List view"
-              >
-                <List size={16} />
-              </button>
-            </div>
-          </div>
+          )}
         </div>
 
-        {/* Category filter chips */}
-        {!fixedCategory && (
-          <div className="flex flex-wrap items-center gap-2 border-t border-[#f0ece3] pt-3 dark:border-[#2c2924]">
-            {["All", ...PDF_CATEGORIES].map((cat) => {
-              const active = selectedCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`rounded-full px-3.5 py-1 text-xs font-medium transition ${
-                    active
-                      ? "bg-[#a65e3b] text-white dark:bg-[#c8764f]"
-                      : "bg-[#f5f2eb] text-[#68645c] hover:bg-[#ebe5da] dark:bg-[#292622] dark:text-[#b5afa4] dark:hover:bg-[#322e29]"
-                  }`}
-                >
-                  {cat}
-                </button>
-              );
-            })}
+        <div className="flex items-center justify-between gap-2 sm:justify-end">
+          <div className="flex h-9 items-center gap-1.5 rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] px-2.5">
+            <ArrowUpDown size={13} className="text-[var(--text-muted)]" />
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+              aria-label="Sort documents"
+              className="bg-transparent text-xs font-medium text-[var(--text-primary)]"
+            >
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="alpha">Title (A–Z)</option>
+              <option value="size">File size</option>
+            </select>
           </div>
-        )}
+
+          <div className="inline-flex h-9 rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)] p-0.5">
+            <button
+              type="button"
+              onClick={() => setViewMode("grid")}
+              className={`inline-flex items-center justify-center rounded-md px-2.5 transition-colors ${
+                viewMode === "grid"
+                  ? "bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs"
+                  : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+              }`}
+              aria-label="Grid view"
+              title="Grid view"
+            >
+              <LayoutGrid size={15} />
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode("list")}
+              className={`inline-flex items-center justify-center rounded-md px-2.5 transition-colors ${
+                viewMode === "list"
+                  ? "bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs"
+                  : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+              }`}
+              aria-label="List view"
+              title="List view"
+            >
+              <List size={15} />
+            </button>
+          </div>
+        </div>
       </div>
 
-      {/* Document Grid / List */}
+      {/* Document Collection */}
       {loading ? (
-        <div className="flex items-center justify-center py-20 text-[#68645c]">
-          <LoaderCircle size={22} className="mr-3 animate-spin" />
+        <div className="flex items-center justify-center py-20 text-[var(--text-secondary)]">
+          <LoaderCircle size={20} className="mr-2.5 animate-spin" />
           <span className="text-sm">Loading library...</span>
         </div>
       ) : filteredDocs.length > 0 ? (
@@ -269,7 +265,7 @@ export default function DocumentsPage({
             ))}
           </div>
         ) : (
-          <div className="space-y-3">
+          <div className="surface-card divide-y divide-[var(--border-default)] overflow-hidden">
             {filteredDocs.map((doc) => (
               <DocumentCard
                 key={doc.id}
@@ -288,23 +284,23 @@ export default function DocumentsPage({
           icon={Library}
           title={
             searchQuery || (!fixedCategory && selectedCategory !== "All")
-              ? "No matching PDFs"
+              ? "No matching documents"
               : fixedCategory
               ? `No ${fixedCategory} documents yet`
-              : "Your library is empty"
+              : "No PDFs in your library"
           }
           description={
             searchQuery || (!fixedCategory && selectedCategory !== "All")
               ? "Try adjusting your search query or category filter."
-              : "Add PDF files directly from your device to store them locally for offline reading."
+              : "Upload PDFs from your device to read and annotate offline."
           }
           action={
             <button
               type="button"
               onClick={() => openUploadModal(fixedCategory || "Learning")}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#a65e3b] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#8d4d2f] dark:bg-[#c8764f]"
+              className="btn-primary"
             >
-              <Plus size={16} />
+              <Plus size={15} />
               Add PDF
             </button>
           }
@@ -319,6 +315,6 @@ export default function DocumentsPage({
         document={deletingDoc}
         onClose={() => setDeletingDoc(null)}
       />
-    </motion.div>
+    </div>
   );
 }

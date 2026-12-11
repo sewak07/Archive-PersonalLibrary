@@ -47,18 +47,18 @@ function DeleteDocumentDialogContent({ document, onClose }) {
       destructive
       loading={deleting}
       title="Delete PDF from library?"
-      description={`Are you sure you want to permanently remove "${document.title}"? This will delete the local PDF file, reading progress, and bookmarks from this device.`}
+      description={`Permanently remove "${document.title}"? This deletes the local PDF file, cover image, reading progress, and bookmarks from this device.`}
       confirmLabel="Delete Document"
       onConfirm={handleConfirmDelete}
       onCancel={onClose}
     >
       {linkedNotesCount > 0 && (
-        <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-[#eae6dd] bg-[#faf8f4] p-3 text-xs text-[#26241f] dark:border-[#312e29] dark:bg-[#191715] dark:text-[#efeae2]">
+        <label className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)] p-3 text-xs text-[var(--text-primary)]">
           <input
             type="checkbox"
             checked={deleteLinkedNotes}
             onChange={(e) => setDeleteLinkedNotes(e.target.checked)}
-            className="mt-0.5 accent-[#a65e3b]"
+            className="mt-0.5 accent-[var(--accent)]"
           />
           <span>
             Also delete {linkedNotesCount} linked note

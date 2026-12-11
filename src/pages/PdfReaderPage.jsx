@@ -498,51 +498,46 @@ function PdfReaderContent({ id }) {
   return (
     <div
       ref={readerRootRef}
-      className="flex h-screen flex-col overflow-hidden bg-[#f3efe7] text-[#26241f] dark:bg-[#121110] dark:text-[#efeae2]"
+      className="flex h-screen flex-col overflow-hidden bg-[var(--bg-reader)] text-[var(--text-primary)]"
     >
-      {/* Reader Header */}
-      <header className="shrink-0 border-b border-[#e5dfd3] bg-white/95 px-3 py-2.5 backdrop-blur-md sm:px-5 dark:border-[#2d2a25] dark:bg-[#1c1a17]/95">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+      {/* Focused Reader Toolbar */}
+      <header className="relative shrink-0 border-b border-[var(--border-default)] bg-[var(--bg-surface)] px-3 sm:px-4">
+        <div className="flex h-12 items-center justify-between gap-2">
+          {/* Left: Back & Document Title */}
           <div className="flex min-w-0 items-center gap-2.5">
             <button
               type="button"
               onClick={() => navigate("/documents")}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[#eae6dd] bg-[#faf8f4] px-3 py-1.5 text-xs font-medium text-[#26241f] transition hover:bg-[#efeae0] dark:border-[#312e29] dark:bg-[#24211d] dark:text-[#efeae2] dark:hover:bg-[#2e2a25]"
+              className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border border-[var(--border-default)] bg-[var(--bg-canvas)] px-2.5 text-xs font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-subtle)]"
             >
-              <ArrowLeft size={15} />
+              <ArrowLeft size={14} />
               <span className="hidden sm:inline">Library</span>
             </button>
 
             <div className="min-w-0">
-              <h1 className="truncate font-serif text-base font-medium sm:text-lg">
+              <h1 className="truncate font-serif text-sm font-medium sm:text-base">
                 {docMeta?.title ||
                   (loadError ? "Document unavailable" : "Loading PDF...")}
               </h1>
-              {docMeta?.category && (
-                <p className="hidden text-[11px] text-[#938e84] sm:block">
-                  {docMeta.category}
-                  {docMeta.author ? ` • ${docMeta.author}` : ""}
-                </p>
-              )}
             </div>
           </div>
 
-          {/* Page Navigation Controls */}
-          <div className="flex items-center gap-1.5 rounded-xl border border-[#eae6dd] bg-[#faf8f4] px-2 py-1 dark:border-[#312e29] dark:bg-[#24211d]">
+          {/* Center: Page Controls */}
+          <div className="flex h-8 items-center gap-1 rounded-md border border-[var(--border-default)] bg-[var(--bg-canvas)] px-1">
             <button
               type="button"
               onClick={() => scrollToPage(currentPage - 1)}
               disabled={currentPage <= 1 || numPages === 0}
-              className="rounded-lg p-1.5 text-[#68645c] transition hover:bg-white disabled:opacity-35 dark:text-[#b5afa4] dark:hover:bg-[#2f2b26]"
+              className="inline-flex h-6 w-6 items-center justify-center rounded text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)] disabled:opacity-35"
               title="Previous page"
               aria-label="Previous page"
             >
-              <ChevronLeft size={16} />
+              <ChevronLeft size={15} />
             </button>
 
             <form
               onSubmit={handlePageFormSubmit}
-              className="flex items-center gap-1 text-xs"
+              className="flex items-center gap-1 px-1 text-xs tabular-nums"
             >
               <input
                 type="number"
@@ -554,69 +549,69 @@ function PdfReaderContent({ id }) {
                   if (pageInputDraft !== null) scrollToPage(pageInputDraft);
                 }}
                 aria-label="Current page number"
-                className="w-12 rounded-md border border-[#dfd9ce] bg-white px-1.5 py-1 text-center text-xs font-medium outline-none focus:border-[#a65e3b] dark:border-[#34302a] dark:bg-[#191715]"
+                className="h-6 w-11 rounded border border-[var(--border-strong)] bg-[var(--bg-surface)] px-1 text-center text-xs font-medium focus:border-[var(--accent)]"
               />
-              <span className="text-[#938e84]">/ {numPages || "—"}</span>
+              <span className="text-[var(--text-muted)]">/ {numPages || "—"}</span>
             </form>
 
             <button
               type="button"
               onClick={() => scrollToPage(currentPage + 1)}
               disabled={currentPage >= numPages || numPages === 0}
-              className="rounded-lg p-1.5 text-[#68645c] transition hover:bg-white disabled:opacity-35 dark:text-[#b5afa4] dark:hover:bg-[#2f2b26]"
+              className="inline-flex h-6 w-6 items-center justify-center rounded text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)] disabled:opacity-35"
               title="Next page"
               aria-label="Next page"
             >
-              <ChevronRight size={16} />
+              <ChevronRight size={15} />
             </button>
           </div>
 
-          {/* Zoom, Bookmarks, Fullscreen, Side Panel */}
+          {/* Right: Zoom, Bookmarks, Fullscreen, Notes Panel */}
           <div className="flex items-center gap-1.5">
-            <div className="hidden items-center gap-1 rounded-xl border border-[#eae6dd] bg-[#faf8f4] p-1 md:flex dark:border-[#312e29] dark:bg-[#24211d]">
+            <div className="hidden h-8 items-center gap-0.5 rounded-md border border-[var(--border-default)] bg-[var(--bg-canvas)] px-1 md:flex">
               <button
                 type="button"
                 onClick={handleZoomOut}
-                className="rounded-lg p-1.5 text-[#68645c] hover:bg-white dark:text-[#b5afa4] dark:hover:bg-[#2f2b26]"
+                className="inline-flex h-6 w-6 items-center justify-center rounded text-[var(--text-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)]"
                 title="Zoom out"
                 aria-label="Zoom out"
               >
-                <ZoomOut size={15} />
+                <ZoomOut size={14} />
               </button>
-              <span className="min-w-[44px] text-center text-[11px] font-medium text-[#68645c] dark:text-[#b5afa4]">
+              <span className="min-w-[42px] text-center text-[11px] font-medium tabular-nums text-[var(--text-secondary)]">
                 {fitWidth ? "Fit" : `${Math.round(scale * 100)}%`}
               </span>
               <button
                 type="button"
                 onClick={handleZoomIn}
-                className="rounded-lg p-1.5 text-[#68645c] hover:bg-white dark:text-[#b5afa4] dark:hover:bg-[#2f2b26]"
+                className="inline-flex h-6 w-6 items-center justify-center rounded text-[var(--text-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)]"
                 title="Zoom in"
                 aria-label="Zoom in"
               >
-                <ZoomIn size={15} />
+                <ZoomIn size={14} />
               </button>
               <button
                 type="button"
                 onClick={handleFitWidth}
-                className={`rounded-lg px-2 py-1 text-[11px] font-medium transition ${
+                className={`inline-flex h-6 items-center justify-center rounded px-1.5 text-[11px] font-medium transition-colors ${
                   fitWidth
-                    ? "bg-white text-[#a65e3b] shadow-xs dark:bg-[#2f2b26] dark:text-[#c8764f]"
-                    : "text-[#68645c] hover:bg-white dark:text-[#b5afa4]"
+                    ? "bg-[var(--bg-surface)] text-[var(--accent)] shadow-xs"
+                    : "text-[var(--text-secondary)] hover:bg-[var(--bg-surface)]"
                 }`}
                 title="Fit page to width"
                 aria-label="Fit width"
               >
-                <MoveHorizontal size={14} />
+                <MoveHorizontal size={13} />
               </button>
             </div>
 
             <button
               type="button"
               onClick={handleTogglePageBookmark}
-              className={`rounded-xl border p-2 transition ${
+              className={`inline-flex h-8 w-8 items-center justify-center rounded-md border transition-colors ${
                 pageBookmarked
-                  ? "border-[#a65e3b]/40 bg-[#f6ebe3] text-[#a65e3b] dark:border-[#c8764f]/40 dark:bg-[#2d221b] dark:text-[#c8764f]"
-                  : "border-[#eae6dd] bg-[#faf8f4] text-[#68645c] hover:bg-[#efeae0] dark:border-[#312e29] dark:bg-[#24211d] dark:text-[#b5afa4]"
+                  ? "border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                  : "border-[var(--border-default)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
               }`}
               title={
                 pageBookmarked
@@ -626,7 +621,7 @@ function PdfReaderContent({ id }) {
               aria-label="Bookmark current page"
             >
               <Bookmark
-                size={16}
+                size={15}
                 className={pageBookmarked ? "fill-current" : ""}
               />
             </button>
@@ -634,10 +629,10 @@ function PdfReaderContent({ id }) {
             <button
               type="button"
               onClick={handleToggleDocBookmark}
-              className={`hidden rounded-xl border px-2.5 py-1.5 text-xs font-medium transition sm:inline-flex sm:items-center sm:gap-1.5 ${
+              className={`hidden h-8 items-center gap-1 rounded-md border px-2.5 text-xs font-medium transition-colors sm:inline-flex ${
                 docBookmarked
-                  ? "border-[#a65e3b]/40 bg-[#f6ebe3] text-[#a65e3b] dark:border-[#c8764f]/40 dark:bg-[#2d221b] dark:text-[#c8764f]"
-                  : "border-[#eae6dd] bg-[#faf8f4] text-[#68645c] hover:bg-[#efeae0] dark:border-[#312e29] dark:bg-[#24211d] dark:text-[#b5afa4]"
+                  ? "border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                  : "border-[var(--border-default)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
               }`}
               title="Bookmark whole document"
             >
@@ -647,85 +642,92 @@ function PdfReaderContent({ id }) {
             <button
               type="button"
               onClick={handleToggleFullscreen}
-              className="hidden rounded-xl border border-[#eae6dd] bg-[#faf8f4] p-2 text-[#68645c] transition hover:bg-[#efeae0] sm:inline-flex dark:border-[#312e29] dark:bg-[#24211d] dark:text-[#b5afa4]"
+              className="hidden h-8 w-8 items-center justify-center rounded-md border border-[var(--border-default)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] sm:inline-flex"
               title={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
               aria-label="Toggle fullscreen"
             >
-              {isFullscreen ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
+              {isFullscreen ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
             </button>
 
             <button
               type="button"
               onClick={() => setSidePanelOpen((o) => !o)}
-              className={`rounded-xl border p-2 transition ${
+              className={`inline-flex h-8 w-8 items-center justify-center rounded-md border transition-colors ${
                 sidePanelOpen
-                  ? "border-[#a65e3b] bg-[#a65e3b] text-white dark:border-[#c8764f] dark:bg-[#c8764f]"
-                  : "border-[#eae6dd] bg-[#faf8f4] text-[#68645c] hover:bg-[#efeae0] dark:border-[#312e29] dark:bg-[#24211d] dark:text-[#b5afa4]"
+                  ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                  : "border-[var(--border-default)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
               }`}
               title="Toggle notes & bookmarks panel"
               aria-label="Toggle notes and bookmarks panel"
             >
-              <PanelRight size={16} />
+              <PanelRight size={15} />
             </button>
           </div>
         </div>
 
-        {/* Reading Progress Bar */}
-        <div className="mt-2 flex items-center gap-3">
-          <div className="h-1 flex-1 overflow-hidden rounded-full bg-[#eae4d9] dark:bg-[#2b2823]">
-            <div
-              className="h-full rounded-full bg-[#a65e3b] transition-all duration-300 dark:bg-[#c8764f]"
-              style={{ width: `${progressPercent}%` }}
-            />
-          </div>
-          <span className="text-[11px] font-medium text-[#938e84]">
-            {progressPercent}%
-          </span>
+        {/* Flush Hairline Reading Progress */}
+        <div
+          className="absolute right-0 bottom-0 left-0 h-[2px] bg-transparent"
+          aria-label={`Reading progress ${progressPercent}%`}
+        >
+          <div
+            className="h-full bg-[var(--accent)] transition-[width] duration-200"
+            style={{ width: `${progressPercent}%` }}
+          />
         </div>
       </header>
 
-      {/* Mobile Zoom & Fullscreen Controls */}
-      <div className="flex shrink-0 items-center justify-between border-b border-[#e5dfd3] bg-[#faf8f4] px-3 py-1.5 md:hidden dark:border-[#2d2a25] dark:bg-[#191715]">
+      {/* Mobile Zoom & Fullscreen Strip */}
+      <div className="flex h-9 shrink-0 items-center justify-between border-b border-[var(--border-default)] bg-[var(--bg-surface)] px-3 md:hidden">
         <div className="flex items-center gap-1">
           <button
             type="button"
             onClick={handleZoomOut}
-            className="rounded-lg p-1.5 text-[#68645c] dark:text-[#b5afa4]"
+            className="rounded p-1 text-[var(--text-secondary)]"
             aria-label="Zoom out"
           >
-            <ZoomOut size={15} />
+            <ZoomOut size={14} />
           </button>
-          <span className="min-w-[42px] text-center text-xs font-medium">
+          <span className="min-w-[40px] text-center text-xs font-medium tabular-nums">
             {fitWidth ? "Fit" : `${Math.round(scale * 100)}%`}
           </span>
           <button
             type="button"
             onClick={handleZoomIn}
-            className="rounded-lg p-1.5 text-[#68645c] dark:text-[#b5afa4]"
+            className="rounded p-1 text-[var(--text-secondary)]"
             aria-label="Zoom in"
           >
-            <ZoomIn size={15} />
+            <ZoomIn size={14} />
           </button>
           <button
             type="button"
             onClick={handleFitWidth}
-            className="ml-1 rounded-lg border border-[#dfd9ce] px-2 py-0.5 text-[11px] font-medium dark:border-[#34302a]"
+            className={`ml-1 rounded border px-2 py-0.5 text-[11px] font-medium ${
+              fitWidth
+                ? "border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                : "border-[var(--border-default)] text-[var(--text-secondary)]"
+            }`}
           >
             Fit Width
           </button>
         </div>
 
-        <button
-          type="button"
-          onClick={handleToggleFullscreen}
-          className="rounded-lg p-1.5 text-[#68645c] dark:text-[#b5afa4]"
-          aria-label="Toggle fullscreen"
-        >
-          {isFullscreen ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
-        </button>
+        <div className="flex items-center gap-2">
+          <span className="text-[11px] tabular-nums text-[var(--text-muted)]">
+            {progressPercent}%
+          </span>
+          <button
+            type="button"
+            onClick={handleToggleFullscreen}
+            className="rounded p-1 text-[var(--text-secondary)]"
+            aria-label="Toggle fullscreen"
+          >
+            {isFullscreen ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
+          </button>
+        </div>
       </div>
 
-      {/* Scrollable Continuous PDF Viewport + Optional Side Panel */}
+      {/* Scrollable Continuous PDF Viewport + Side Panel */}
       <div className="flex min-h-0 flex-1 overflow-hidden">
         <div
           ref={viewerContainerRef}
@@ -734,26 +736,26 @@ function PdfReaderContent({ id }) {
           }`}
         >
           {loadingDoc ? (
-            <div className="flex h-full flex-col items-center justify-center gap-3 text-[#68645c]">
-              <LoaderCircle size={28} className="animate-spin text-[#a65e3b]" />
-              <p className="text-sm">Opening PDF from IndexedDB...</p>
+            <div className="flex h-full flex-col items-center justify-center gap-2.5 text-[var(--text-secondary)]">
+              <LoaderCircle size={24} className="animate-spin text-[var(--accent)]" />
+              <p className="text-sm">Opening PDF...</p>
             </div>
           ) : loadError ? (
-            <div className="mx-auto mt-16 max-w-md rounded-2xl border border-red-200 bg-white p-6 text-center shadow-sm dark:border-red-900/50 dark:bg-[#201e1b]">
+            <div className="surface-card mx-auto mt-16 max-w-md p-6 text-center">
               <AlertCircle
-                size={32}
-                className="mx-auto text-red-600 dark:text-red-400"
+                size={28}
+                className="mx-auto text-[var(--danger)]"
               />
-              <h2 className="mt-3 font-serif text-xl font-medium">
+              <h2 className="mt-3 text-base font-semibold">
                 Could not open document
               </h2>
-              <p className="mt-2 text-sm text-[#68645c] dark:text-[#b5afa4]">
+              <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
                 {loadError}
               </p>
               <button
                 type="button"
                 onClick={() => navigate("/documents")}
-                className="mt-5 rounded-xl bg-[#a65e3b] px-4 py-2 text-sm font-medium text-white"
+                className="btn-primary mt-5"
               >
                 Back to Library
               </button>
@@ -778,13 +780,13 @@ function PdfReaderContent({ id }) {
                   );
                 }}
                 loading={
-                  <div className="flex items-center gap-2 py-20 text-sm text-[#68645c]">
-                    <LoaderCircle size={20} className="animate-spin" />
+                  <div className="flex items-center gap-2 py-20 text-sm text-[var(--text-secondary)]">
+                    <LoaderCircle size={18} className="animate-spin" />
                     Rendering PDF pages...
                   </div>
                 }
                 error={
-                  <div className="rounded-xl border border-red-200 bg-white p-5 text-center text-sm text-red-700 dark:border-red-900/50 dark:bg-[#201e1b] dark:text-red-300">
+                  <div className="surface-card p-5 text-center text-sm text-[var(--danger)]">
                     Failed to render this PDF document.
                   </div>
                 }

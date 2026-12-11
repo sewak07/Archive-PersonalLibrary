@@ -31,20 +31,20 @@ function HeaderSearchForm({ initialValue }) {
   return (
     <form
       onSubmit={handleSearchSubmit}
-      className="relative flex-1 max-w-xl"
+      className="relative flex-1 max-w-md"
       role="search"
     >
       <Search
-        size={16}
-        className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-[#938e84]"
+        size={15}
+        className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-[var(--text-muted)]"
       />
       <input
         type="search"
         value={value}
         onChange={(e) => setValue(e.target.value)}
-        placeholder="Search PDFs, authors, tags, or notes..."
+        placeholder="Search documents, tags, or notes..."
         aria-label="Global search"
-        className="w-full rounded-xl border border-[#e5e0d5] bg-white py-2 pr-4 pl-10 text-sm text-[#26241f] placeholder-[#938e84] outline-none transition focus:border-[#a65e3b] dark:border-[#312e29] dark:bg-[#201e1b] dark:text-[#efeae2] dark:focus:border-[#c8764f]"
+        className="h-9 w-full rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] pr-3 pl-9 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors focus:border-[var(--accent)]"
       />
     </form>
   );
@@ -71,7 +71,7 @@ export default function AppShell({ children }) {
       : "";
 
   return (
-    <div className="flex min-h-screen w-full bg-[#faf8f4] text-[#26241f] dark:bg-[#161513] dark:text-[#efeae2]">
+    <div className="flex min-h-screen w-full bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       <Navigation
         collapsed={sidebarCollapsed}
         onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
@@ -80,21 +80,20 @@ export default function AppShell({ children }) {
       />
 
       <div className="flex min-w-0 flex-1 flex-col">
-        {/* Top Utility Header */}
-        <header className="sticky top-0 z-30 border-b border-[#eae6dd] bg-[#faf8f4]/90 backdrop-blur-md dark:border-[#2d2a25] dark:bg-[#161513]/90">
-          <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
-            <div className="flex items-center gap-2.5">
+        {/* Top Utility Bar */}
+        <header className="sticky top-0 z-30 border-b border-[var(--border-default)] bg-[var(--bg-canvas)]/95 backdrop-blur-xs">
+          <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+            <div className="flex items-center gap-2.5 lg:hidden">
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
-                className="inline-flex rounded-xl border border-[#eae6dd] bg-white p-2 text-[#68645c] transition hover:bg-[#f3efe7] lg:hidden dark:border-[#312e29] dark:bg-[#201e1b] dark:text-[#b5afa4]"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
                 aria-label="Open navigation menu"
               >
-                <Menu size={20} />
+                <Menu size={18} />
               </button>
-              <span className="font-serif text-xl font-semibold lg:hidden">
-                Archive
-                <span className="text-[#a65e3b] dark:text-[#c8764f]">.</span>
+              <span className="font-serif text-xl font-semibold">
+                Archive<span className="text-[var(--accent)]">.</span>
               </span>
             </div>
 
@@ -109,49 +108,46 @@ export default function AppShell({ children }) {
 
             <div className="flex items-center gap-2">
               {!isOnline && (
-                <span className="hidden items-center gap-1.5 rounded-xl border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-medium text-amber-800 sm:inline-flex dark:border-amber-900/50 dark:bg-amber-950/40 dark:text-amber-300">
-                  <WifiOff size={14} />
-                  Offline Ready
+                <span className="hidden items-center gap-1.5 rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-medium text-[var(--warning)] sm:inline-flex">
+                  <WifiOff size={13} />
+                  Offline
                 </span>
               )}
 
               <button
                 type="button"
                 onClick={() => openUploadModal()}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#a65e3b] px-3 py-2 text-xs font-medium text-white transition hover:bg-[#8d4d2f] sm:hidden dark:bg-[#c8764f]"
+                className="btn-primary h-9 px-3 text-xs sm:hidden"
                 aria-label="Add PDF"
               >
-                <Plus size={16} />
+                <Plus size={15} />
                 <span>Add</span>
               </button>
             </div>
           </div>
 
           {pwaNeedRefresh && (
-            <div className="border-t border-[#eae6dd] bg-[#f4ebe3] px-4 py-2.5 text-xs text-[#26241f] sm:px-6 dark:border-[#312e29] dark:bg-[#2a211b] dark:text-[#efeae2]">
-              <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2">
+            <div className="border-t border-[var(--border-default)] bg-[var(--accent-soft)] px-4 py-2 text-xs text-[var(--text-primary)] sm:px-6">
+              <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2">
                 <span className="flex items-center gap-2 font-medium">
-                  <RefreshCw
-                    size={14}
-                    className="text-[#a65e3b] dark:text-[#c8764f]"
-                  />
-                  A new version of Archive is available. Reload to update offline assets.
+                  <RefreshCw size={14} className="text-[var(--accent)]" />
+                  A new version of Archive is ready. Reload to update offline assets.
                 </span>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={applyPwaUpdate}
-                    className="rounded-lg bg-[#a65e3b] px-3 py-1 font-medium text-white transition hover:bg-[#8d4d2f] dark:bg-[#c8764f]"
+                    className="rounded-md bg-[var(--accent)] px-2.5 py-1 font-medium text-white transition-colors hover:bg-[var(--accent-hover)]"
                   >
-                    Update Now
+                    Update
                   </button>
                   <button
                     type="button"
                     onClick={dismissPwaRefresh}
-                    className="rounded-lg p-1 text-[#68645c] hover:bg-black/5 dark:text-[#b5afa4]"
+                    className="rounded-md p-1 text-[var(--text-secondary)] hover:bg-black/5"
                     aria-label="Dismiss update notification"
                   >
-                    <X size={15} />
+                    <X size={14} />
                   </button>
                 </div>
               </div>
@@ -159,16 +155,16 @@ export default function AppShell({ children }) {
           )}
 
           {pwaOfflineReady && !pwaNeedRefresh && (
-            <div className="border-t border-[#eae6dd] bg-emerald-50/90 px-4 py-2 text-xs text-emerald-900 sm:px-6 dark:border-[#312e29] dark:bg-emerald-950/40 dark:text-emerald-200">
-              <div className="mx-auto flex max-w-7xl items-center justify-between gap-2">
-                <span className="flex items-center gap-2 font-medium">
+            <div className="border-t border-[var(--border-default)] bg-[var(--bg-surface)] px-4 py-2 text-xs text-[var(--text-secondary)] sm:px-6">
+              <div className="mx-auto flex max-w-6xl items-center justify-between gap-2">
+                <span className="flex items-center gap-2 font-medium text-[var(--success)]">
                   <CheckCircle2 size={14} />
-                  Archive is cached and ready to work offline.
+                  Application assets cached for offline use.
                 </span>
                 <button
                   type="button"
                   onClick={dismissOfflineReady}
-                  className="rounded-lg p-1 hover:bg-black/5"
+                  className="rounded-md p-1 text-[var(--text-muted)] hover:bg-[var(--bg-subtle)]"
                   aria-label="Dismiss offline ready notice"
                 >
                   <X size={14} />
@@ -178,7 +174,7 @@ export default function AppShell({ children }) {
           )}
         </header>
 
-        <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
           {children}
         </main>
       </div>

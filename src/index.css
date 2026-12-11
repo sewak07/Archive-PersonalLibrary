@@ -4,36 +4,63 @@
 
 @layer base {
   :root {
-    --font-serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, Cambria, "Times New Roman", serif;
-    --font-sans: "Plus Jakarta Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    --font-sans: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-serif: "Newsreader", Georgia, Cambria, "Times New Roman", serif;
 
-    --bg-canvas: #faf8f4;
+    --bg-canvas: #f8f6f1;
     --bg-surface: #ffffff;
-    --bg-subtle: #f3efe7;
-    --border-soft: #eae6dd;
-    --text-primary: #26241f;
-    --text-secondary: #68645c;
-    --text-muted: #938e84;
-    --accent: #a65e3b;
-    --accent-hover: #8d4d2f;
+    --bg-sidebar: #f3f0ea;
+    --bg-subtle: #f4f1ea;
+    --bg-hover: #ece8df;
+    --bg-reader: #ece8df;
+
+    --border-default: #e5e1d8;
+    --border-strong: #d4cec2;
+
+    --text-primary: #1f1d19;
+    --text-secondary: #5e5a52;
+    --text-muted: #8a8479;
+
+    --accent: #9e5230;
+    --accent-hover: #854224;
+    --accent-soft: #f5eae4;
+    --accent-border: #e5ccc0;
+
+    --success: #2e6f4e;
+    --warning: #9a671f;
+    --danger: #b83a32;
   }
 
   .dark {
-    --bg-canvas: #161513;
-    --bg-surface: #201e1b;
-    --bg-subtle: #292622;
-    --border-soft: #312e29;
+    --bg-canvas: #141311;
+    --bg-surface: #1c1b18;
+    --bg-sidebar: #181714;
+    --bg-subtle: #23211d;
+    --bg-hover: #2b2823;
+    --bg-reader: #0f0e0d;
+
+    --border-default: #2c2924;
+    --border-strong: #3b3730;
+
     --text-primary: #efeae2;
-    --text-secondary: #b5afa4;
-    --text-muted: #847e73;
+    --text-secondary: #aca69b;
+    --text-muted: #7d776d;
+
     --accent: #c8764f;
-    --accent-hover: #d88964;
+    --accent-hover: #d88862;
+    --accent-soft: #2a201b;
+    --accent-border: #483226;
+
+    --success: #4d9b72;
+    --warning: #d3963c;
+    --danger: #dc5b53;
   }
 
   html {
     font-family: var(--font-sans);
     background-color: var(--bg-canvas);
     color: var(--text-primary);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -49,9 +76,157 @@
   .font-serif {
     font-family: var(--font-serif);
   }
+
+  button:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: none;
+  }
 }
 
-/* Subtle warm scrollbars */
+@layer components {
+  .surface-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    border-radius: 0.75rem;
+  }
+
+  .input-field {
+    height: 2.5rem;
+    width: 100%;
+    border-radius: 0.5rem;
+    border: 1px solid var(--border-strong);
+    background-color: var(--bg-surface);
+    padding: 0 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--text-primary);
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .input-field::placeholder {
+    color: var(--text-muted);
+  }
+
+  .input-field:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
+  }
+
+  .input-field:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .textarea-field {
+    width: 100%;
+    border-radius: 0.5rem;
+    border: 1px solid var(--border-strong);
+    background-color: var(--bg-surface);
+    padding: 0.625rem 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--text-primary);
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .textarea-field::placeholder {
+    color: var(--text-muted);
+  }
+
+  .textarea-field:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 2.375rem;
+    padding: 0 1rem;
+    border-radius: 0.5rem;
+    background-color: var(--accent);
+    color: #ffffff;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: background-color 150ms ease, opacity 150ms ease;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 2.375rem;
+    padding: 0 0.875rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--border-strong);
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: background-color 150ms ease, border-color 150ms ease;
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background-color: var(--bg-subtle);
+    border-color: var(--text-muted);
+  }
+
+  .btn-secondary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 2.375rem;
+    padding: 0 1rem;
+    border-radius: 0.5rem;
+    background-color: var(--danger);
+    color: #ffffff;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: opacity 150ms ease;
+  }
+
+  .btn-danger:hover:not(:disabled) {
+    opacity: 0.9;
+  }
+
+  .btn-danger:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+/* Restrained scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -62,21 +237,31 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(147, 142, 132, 0.35);
+  background: rgba(138, 132, 121, 0.3);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(147, 142, 132, 0.55);
+  background: rgba(138, 132, 121, 0.5);
 }
 
-/* React-PDF overrides for clean presentation */
+/* React-PDF presentation */
 .react-pdf__Page__canvas {
   margin: 0 auto;
   display: block;
-  border-radius: 4px;
 }
 
 .react-pdf__Page__textContent {
   user-select: text;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

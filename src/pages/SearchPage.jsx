@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { NavLink, useSearchParams } from "react-router-dom";
-import { motion } from "motion/react";
 import {
   Search,
   FileText,
@@ -55,159 +54,158 @@ export default function SearchPage() {
   const totalCount = docResults.length + noteResults.length;
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 6 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.2 }}
-      className="space-y-6"
-    >
-      <div>
-        <h1 className="font-serif text-3xl font-medium tracking-tight text-[#26241f] sm:text-4xl dark:text-[#efeae2]">
-          Search Library
+    <div className="space-y-6">
+      <div className="border-b border-[var(--border-default)] pb-5">
+        <h1 className="font-serif text-3xl font-medium tracking-tight text-[var(--text-primary)]">
+          Search
         </h1>
-        <p className="mt-1.5 text-sm text-[#68645c] dark:text-[#b5afa4]">
-          Search across PDF titles, authors, descriptions, tags, and personal notes.
+        <p className="mt-1 text-sm text-[var(--text-secondary)]">
+          Find documents by title, author, description, or tag, alongside your notes.
         </p>
       </div>
 
-      <div className="relative max-w-2xl">
+      <div className="relative max-w-xl">
         <Search
-          size={18}
-          className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-[#938e84]"
+          size={16}
+          className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-[var(--text-muted)]"
         />
         <input
           type="search"
           autoFocus
           value={query}
           onChange={(e) => handleQueryChange(e.target.value)}
-          placeholder="Type keywords to search documents and notes..."
-          className="w-full rounded-2xl border border-[#e3ddd2] bg-white py-3 pr-4 pl-11 text-sm text-[#26241f] placeholder-[#938e84] shadow-xs outline-none transition focus:border-[#a65e3b] dark:border-[#312e29] dark:bg-[#201e1b] dark:text-[#efeae2] dark:focus:border-[#c8764f]"
+          placeholder="Search PDFs, authors, tags, and notes..."
+          className="input-field pl-10"
         />
       </div>
 
       {!trimmed ? (
         <EmptyState
           icon={Search}
-          title="Search your entire archive"
-          description="Find PDFs by title, author, description, or tag, as well as study notes and annotations."
+          title="Enter a search term"
+          description="Search matches across all locally stored PDFs and study notes."
         />
       ) : loading ? (
-        <div className="flex items-center justify-center py-16 text-[#68645c]">
-          <LoaderCircle size={20} className="mr-2.5 animate-spin" />
-          <span className="text-sm">Searching local library...</span>
+        <div className="flex items-center justify-center py-16 text-[var(--text-secondary)]">
+          <LoaderCircle size={18} className="mr-2 animate-spin" />
+          <span className="text-sm">Searching library...</span>
         </div>
       ) : totalCount === 0 ? (
         <EmptyState
           icon={Search}
-          title={`No results for "${trimmed}"`}
-          description="No PDFs, tags, authors, or notes matched your query. Try fewer or different keywords."
+          title={`No matches for "${trimmed}"`}
+          description="No documents or notes matched your query. Try different keywords."
         />
       ) : (
         <div className="space-y-8">
           <section className="space-y-3">
-            <h2 className="font-serif text-xl font-medium text-[#26241f] dark:text-[#efeae2]">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
               Documents ({docResults.length})
             </h2>
             {docResults.length > 0 ? (
-              <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+              <div className="surface-card divide-y divide-[var(--border-default)] overflow-hidden">
                 {docResults.map((doc) => (
                   <NavLink
                     key={doc.id}
                     to={`/reader/${doc.id}`}
-                    className="group flex items-start justify-between gap-3 rounded-2xl border border-[#eae6dd] bg-white p-4 transition hover:border-[#a65e3b]/50 hover:shadow-xs dark:border-[#312e29] dark:bg-[#201e1b]"
+                    className="flex items-center justify-between gap-4 px-4 py-3.5 transition-colors hover:bg-[var(--bg-subtle)]/50"
                   >
                     <div className="flex min-w-0 items-start gap-3">
-                      <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#f3e7dc] text-[#a65e3b] dark:bg-[#2d221b] dark:text-[#c8764f]">
-                        <FileText size={18} />
+                      <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[var(--border-default)] bg-[var(--bg-subtle)] text-[var(--accent)]">
+                        <FileText size={16} />
                       </div>
                       <div className="min-w-0">
-                        <div className="flex items-center gap-2">
-                          <span className="text-[11px] font-semibold uppercase tracking-wide text-[#a65e3b] dark:text-[#c8764f]">
+                        <div className="flex items-center gap-2 text-xs">
+                          <span className="font-medium text-[var(--accent)]">
                             {doc.category}
                           </span>
                           {doc.author && (
-                            <span className="truncate text-xs text-[#938e84]">
+                            <span className="truncate text-[var(--text-muted)]">
                               • {doc.author}
                             </span>
                           )}
                         </div>
-                        <p className="mt-0.5 truncate font-serif text-lg font-medium text-[#26241f] dark:text-[#efeae2]">
+                        <p className="mt-0.5 truncate font-serif text-base font-medium text-[var(--text-primary)]">
                           {doc.title}
                         </p>
                         {doc.description && (
-                          <p className="mt-1 line-clamp-2 text-xs text-[#68645c] dark:text-[#b5afa4]">
+                          <p className="mt-0.5 line-clamp-1 text-xs text-[var(--text-secondary)]">
                             {doc.description}
                           </p>
                         )}
-                        <p className="mt-2 text-[11px] text-[#938e84]">
-                          {formatFileSize(doc.fileSize)} • Added{" "}
-                          {formatDate(doc.createdAt)}
-                        </p>
                       </div>
                     </div>
-                    <ArrowRight
-                      size={16}
-                      className="mt-1 shrink-0 text-[#938e84] transition-transform group-hover:translate-x-0.5 group-hover:text-[#a65e3b]"
-                    />
+
+                    <div className="flex shrink-0 items-center gap-3 text-xs tabular-nums text-[var(--text-muted)]">
+                      <span className="hidden sm:inline">
+                        {formatFileSize(doc.fileSize)} •{" "}
+                        {formatDate(doc.createdAt)}
+                      </span>
+                      <ArrowRight size={14} />
+                    </div>
                   </NavLink>
                 ))}
               </div>
             ) : (
-              <p className="text-sm text-[#938e84]">No matching documents.</p>
+              <p className="text-sm text-[var(--text-muted)]">
+                No matching documents.
+              </p>
             )}
           </section>
 
           <section className="space-y-3">
-            <h2 className="font-serif text-xl font-medium text-[#26241f] dark:text-[#efeae2]">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
               Notes ({noteResults.length})
             </h2>
             {noteResults.length > 0 ? (
-              <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+              <div className="surface-card divide-y divide-[var(--border-default)] overflow-hidden">
                 {noteResults.map((note) => (
                   <NavLink
                     key={note.id}
                     to={`/notes?noteId=${note.id}`}
-                    className="group flex items-start justify-between gap-3 rounded-2xl border border-[#eae6dd] bg-white p-4 transition hover:border-[#a65e3b]/50 hover:shadow-xs dark:border-[#312e29] dark:bg-[#201e1b]"
+                    className="flex items-center justify-between gap-4 px-4 py-3.5 transition-colors hover:bg-[var(--bg-subtle)]/50"
                   >
                     <div className="flex min-w-0 items-start gap-3">
-                      <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#e6ece8] text-[#3e5c4a] dark:bg-[#1e2a23] dark:text-[#86b397]">
-                        <NotebookPen size={18} />
+                      <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[var(--border-default)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]">
+                        <NotebookPen size={16} />
                       </div>
                       <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-2 text-[11px]">
-                          <span className="font-semibold uppercase tracking-wide text-[#a65e3b] dark:text-[#c8764f]">
+                        <div className="flex flex-wrap items-center gap-2 text-xs">
+                          <span className="font-medium text-[var(--accent)]">
                             {note.category || "Note"}
                           </span>
                           {note.documentTitle && (
-                            <span className="truncate text-[#938e84]">
+                            <span className="truncate text-[var(--text-muted)]">
                               • {note.documentTitle}
                               {note.pageNumber ? ` (p. ${note.pageNumber})` : ""}
                             </span>
                           )}
                         </div>
-                        <p className="mt-0.5 truncate font-serif text-lg font-medium text-[#26241f] dark:text-[#efeae2]">
+                        <p className="mt-0.5 truncate font-serif text-base font-medium text-[var(--text-primary)]">
                           {note.title}
                         </p>
                         {note.content && (
-                          <p className="mt-1 line-clamp-2 text-xs text-[#68645c] dark:text-[#b5afa4]">
+                          <p className="mt-0.5 line-clamp-1 text-xs text-[var(--text-secondary)]">
                             {note.content}
                           </p>
                         )}
                       </div>
                     </div>
                     <ArrowRight
-                      size={16}
-                      className="mt-1 shrink-0 text-[#938e84] transition-transform group-hover:translate-x-0.5 group-hover:text-[#a65e3b]"
+                      size={14}
+                      className="shrink-0 text-[var(--text-muted)]"
                     />
                   </NavLink>
                 ))}
               </div>
             ) : (
-              <p className="text-sm text-[#938e84]">No matching notes.</p>
+              <p className="text-sm text-[var(--text-muted)]">
+                No matching notes.
+              </p>
             )}
           </section>
         </div>
       )}
-    </motion.div>
+    </div>
   );
 }

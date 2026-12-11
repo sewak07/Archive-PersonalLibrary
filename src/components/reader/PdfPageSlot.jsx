@@ -22,7 +22,6 @@ const PdfPageSlot = memo(function PdfPageSlot({
     [pageNumber, registerPageElement]
   );
 
-  // Windowed rendering: mount canvas/textLayer only when near the visible viewport
   useEffect(() => {
     const el = slotRef.current;
     const root = scrollRootRef?.current || null;
@@ -47,7 +46,6 @@ const PdfPageSlot = memo(function PdfPageSlot({
 
   const shouldRenderPage = forceRender || isNearViewport;
 
-  // Preserve exact aspect ratio across zoom changes using measured page ratio when available
   const aspectRatio =
     renderedDimensions && renderedDimensions.width > 0
       ? renderedDimensions.height / renderedDimensions.width
@@ -75,7 +73,7 @@ const PdfPageSlot = memo(function PdfPageSlot({
         width: pageWidth,
         minHeight: placeholderHeight,
       }}
-      className="mx-auto shrink-0 overflow-hidden rounded-lg border border-[#e3ddd2] bg-white shadow-md dark:border-[#2e2b26]"
+      className="mx-auto shrink-0 overflow-hidden rounded-[4px] bg-white shadow-[0_1px_4px_rgba(0,0,0,0.08)] ring-1 ring-black/8 dark:ring-white/10"
     >
       {shouldRenderPage ? (
         <Page
@@ -94,9 +92,9 @@ const PdfPageSlot = memo(function PdfPageSlot({
           loading={
             <div
               style={{ height: placeholderHeight }}
-              className="flex items-center justify-center gap-2 bg-white text-xs text-[#938e84]"
+              className="flex items-center justify-center gap-2 bg-white text-xs text-[#8a8479]"
             >
-              <LoaderCircle size={16} className="animate-spin text-[#a65e3b]" />
+              <LoaderCircle size={15} className="animate-spin text-[#9e5230]" />
               <span>Loading page {pageNumber}...</span>
             </div>
           }
@@ -104,7 +102,7 @@ const PdfPageSlot = memo(function PdfPageSlot({
       ) : (
         <div
           style={{ height: placeholderHeight }}
-          className="flex items-center justify-center bg-white text-xs text-[#b5afa4]"
+          className="flex items-center justify-center bg-white text-xs text-[#b0aa9f]"
         >
           Page {pageNumber}
         </div>

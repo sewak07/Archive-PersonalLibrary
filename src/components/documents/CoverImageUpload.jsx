@@ -28,7 +28,6 @@ export default function CoverImageUpload({
     coverUpdatedAt
   );
 
-  // Revoke any active local preview Object URL when component unmounts
   useEffect(() => {
     return () => {
       if (previewUrlRef.current) {
@@ -84,11 +83,11 @@ export default function CoverImageUpload({
   return (
     <div>
       <div className="mb-1.5 flex items-center justify-between">
-        <label className="block text-xs font-medium text-[#68645c] dark:text-[#b5afa4]">
-          Cover Image (optional)
+        <label className="block text-xs font-medium text-[var(--text-secondary)]">
+          Cover Image <span className="font-normal text-[var(--text-muted)]">(optional)</span>
         </label>
         {selectedFile && (
-          <span className="text-[11px] text-[#938e84]">
+          <span className="text-[11px] tabular-nums text-[var(--text-muted)]">
             {formatFileSize(selectedFile.size)}
           </span>
         )}
@@ -122,13 +121,13 @@ export default function CoverImageUpload({
             setDragActive(false);
           }}
           onDrop={handleDrop}
-          className={`group relative overflow-hidden rounded-xl border transition ${
+          className={`overflow-hidden rounded-lg border transition-colors ${
             dragActive
-              ? "border-[#a65e3b] ring-2 ring-[#a65e3b]/30 dark:border-[#c8764f]"
-              : "border-[#dfd9ce] dark:border-[#34302a]"
+              ? "border-[var(--accent)] ring-2 ring-[var(--accent)]/20"
+              : "border-[var(--border-strong)]"
           }`}
         >
-          <div className="aspect-[16/9] max-h-44 w-full bg-[#f5f1ea] dark:bg-[#191715]">
+          <div className="aspect-[16/9] max-h-40 w-full bg-[var(--bg-subtle)]">
             <img
               src={activePreviewUrl}
               alt="PDF cover preview"
@@ -136,8 +135,8 @@ export default function CoverImageUpload({
             />
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#eae6dd] bg-white px-3 py-2 dark:border-[#312e29] dark:bg-[#201e1b]">
-            <span className="truncate text-xs text-[#68645c] dark:text-[#b5afa4]">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-default)] bg-[var(--bg-surface)] px-3 py-2">
+            <span className="truncate text-xs text-[var(--text-secondary)]">
               {selectedFile ? selectedFile.name : "Saved cover image"}
             </span>
             <div className="flex items-center gap-1.5">
@@ -145,7 +144,7 @@ export default function CoverImageUpload({
                 type="button"
                 disabled={disabled}
                 onClick={() => inputRef.current?.click()}
-                className="inline-flex items-center gap-1 rounded-lg border border-[#dfd9ce] bg-[#faf8f4] px-2.5 py-1 text-xs font-medium text-[#26241f] transition hover:border-[#a65e3b] hover:text-[#a65e3b] disabled:opacity-50 dark:border-[#34302a] dark:bg-[#191715] dark:text-[#efeae2]"
+                className="btn-secondary h-7 px-2.5 text-xs"
               >
                 <RefreshCw size={12} />
                 Replace
@@ -154,7 +153,7 @@ export default function CoverImageUpload({
                 type="button"
                 disabled={disabled}
                 onClick={handleRemoveClick}
-                className="inline-flex items-center gap-1 rounded-lg border border-red-200 px-2.5 py-1 text-xs font-medium text-red-600 transition hover:bg-red-50 disabled:opacity-50 dark:border-red-900/50 dark:text-red-400 dark:hover:bg-red-950/40"
+                className="inline-flex h-7 items-center gap-1 rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] px-2.5 text-xs font-medium text-[var(--danger)] transition-colors hover:border-red-200 hover:bg-red-50 disabled:opacity-50 dark:hover:border-red-900/50 dark:hover:bg-red-950/30"
               >
                 <Trash2 size={12} />
                 Remove
@@ -177,22 +176,22 @@ export default function CoverImageUpload({
             setDragActive(false);
           }}
           onDrop={handleDrop}
-          className={`flex flex-col items-center justify-between gap-3 rounded-xl border border-dashed px-4 py-3.5 transition sm:flex-row ${
+          className={`flex flex-col items-center justify-between gap-3 rounded-lg border border-dashed px-3.5 py-3 transition-colors sm:flex-row ${
             dragActive
-              ? "border-[#a65e3b] bg-[#f7efe9] dark:border-[#c8764f] dark:bg-[#2b211b]"
-              : "border-[#dcd6ca] bg-white hover:border-[#a65e3b]/60 dark:border-[#34302a] dark:bg-[#201e1b]"
+              ? "border-[var(--accent)] bg-[var(--accent-soft)]"
+              : "border-[var(--border-strong)] bg-[var(--bg-surface)]"
           }`}
         >
           <div className="flex items-center gap-3 text-center sm:text-left">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#f3e7dc] text-[#a65e3b] dark:bg-[#2d221b] dark:text-[#c8764f]">
-              <ImagePlus size={19} />
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[var(--border-default)] bg-[var(--bg-subtle)] text-[var(--accent)]">
+              <ImagePlus size={17} />
             </div>
             <div>
-              <p className="text-xs font-medium text-[#26241f] dark:text-[#efeae2]">
-                Drag & drop a cover image here
+              <p className="text-xs font-medium text-[var(--text-primary)]">
+                Drag and drop a cover image
               </p>
-              <p className="text-[11px] text-[#938e84]">
-                JPG, JPEG, PNG, or WEBP • up to 10 MB
+              <p className="text-[11px] text-[var(--text-muted)]">
+                JPG, JPEG, PNG, or WEBP • max 10 MB
               </p>
             </div>
           </div>
@@ -201,16 +200,16 @@ export default function CoverImageUpload({
             type="button"
             disabled={disabled}
             onClick={() => inputRef.current?.click()}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#dfd9ce] bg-[#faf8f4] px-3 py-1.5 text-xs font-medium text-[#26241f] transition hover:border-[#a65e3b] hover:text-[#a65e3b] disabled:opacity-50 dark:border-[#34302a] dark:bg-[#191715] dark:text-[#efeae2]"
+            className="btn-secondary h-8 shrink-0 px-3 text-xs"
           >
-            <ImagePlus size={14} />
+            <ImagePlus size={13} />
             Upload Cover Image
           </button>
         </div>
       )}
 
       {error && (
-        <p className="mt-1.5 flex items-center gap-1.5 text-xs text-red-600 dark:text-red-400">
+        <p className="mt-1.5 flex items-center gap-1.5 text-xs text-[var(--danger)]">
           <AlertCircle size={13} className="shrink-0" />
           <span>{error}</span>
         </p>

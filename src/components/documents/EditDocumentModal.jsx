@@ -73,16 +73,16 @@ function EditDocumentForm({ document, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="edit-doc-title"
     >
-      <div className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#eae6dd] bg-white p-6 shadow-xl dark:border-[#312e29] dark:bg-[#201e1b]">
-        <div className="mb-5 flex items-center justify-between">
+      <div className="flex max-h-[92vh] w-full max-w-lg flex-col overflow-hidden rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] shadow-xl">
+        <div className="flex items-center justify-between border-b border-[var(--border-default)] px-6 py-4">
           <h3
             id="edit-doc-title"
-            className="font-serif text-2xl font-medium text-[#26241f] dark:text-[#efeae2]"
+            className="font-serif text-xl font-medium text-[var(--text-primary)]"
           >
             Edit Document Info
           </h3>
@@ -90,127 +90,128 @@ function EditDocumentForm({ document, onClose }) {
             type="button"
             onClick={onClose}
             disabled={saving}
-            className="rounded-lg p-1.5 text-[#938e84] transition hover:bg-[#f3efe7] dark:hover:bg-[#292622]"
+            className="rounded-md p-1.5 text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
             aria-label="Close edit dialog"
           >
             <X size={18} />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          {error && (
-            <p className="rounded-lg bg-red-50 px-3 py-2 text-xs text-red-700 dark:bg-red-950/40 dark:text-red-300">
-              {error}
-            </p>
-          )}
+        <form
+          onSubmit={handleSubmit}
+          className="flex flex-1 flex-col overflow-hidden"
+        >
+          <div className="flex-1 space-y-4 overflow-y-auto px-6 py-5">
+            {error && (
+              <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-[var(--danger)] dark:border-red-900/50 dark:bg-red-950/30">
+                {error}
+              </p>
+            )}
 
-          <div>
-            <label className="mb-1 block text-xs font-medium text-[#68645c] dark:text-[#b5afa4]">
-              Document Title <span className="text-[#a65e3b]">*</span>
-            </label>
-            <input
-              type="text"
-              required
-              disabled={saving}
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              className="w-full rounded-xl border border-[#dfd9ce] bg-[#faf8f4] px-3.5 py-2.5 text-sm text-[#26241f] outline-none transition focus:border-[#a65e3b] dark:border-[#34302a] dark:bg-[#191715] dark:text-[#efeae2]"
-            />
-          </div>
-
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#68645c] dark:text-[#b5afa4]">
-                Category <span className="text-[#a65e3b]">*</span>
+              <label className="mb-1 block text-xs font-medium text-[var(--text-secondary)]">
+                Document Title <span className="text-[var(--accent)]">*</span>
               </label>
-              <select
+              <input
+                type="text"
+                required
                 disabled={saving}
-                value={category}
-                onChange={(e) => setCategory(e.target.value)}
-                className="w-full rounded-xl border border-[#dfd9ce] bg-[#faf8f4] px-3.5 py-2.5 text-sm text-[#26241f] outline-none transition focus:border-[#a65e3b] dark:border-[#34302a] dark:bg-[#191715] dark:text-[#efeae2]"
-              >
-                {PDF_CATEGORIES.map((cat) => (
-                  <option key={cat} value={cat}>
-                    {cat}
-                  </option>
-                ))}
-              </select>
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                className="input-field"
+              />
+            </div>
+
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div>
+                <label className="mb-1 block text-xs font-medium text-[var(--text-secondary)]">
+                  Category <span className="text-[var(--accent)]">*</span>
+                </label>
+                <select
+                  disabled={saving}
+                  value={category}
+                  onChange={(e) => setCategory(e.target.value)}
+                  className="input-field"
+                >
+                  {PDF_CATEGORIES.map((cat) => (
+                    <option key={cat} value={cat}>
+                      {cat}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-medium text-[var(--text-secondary)]">
+                  Author
+                </label>
+                <input
+                  type="text"
+                  disabled={saving}
+                  value={author}
+                  onChange={(e) => setAuthor(e.target.value)}
+                  placeholder="Author name"
+                  className="input-field"
+                />
+              </div>
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#68645c] dark:text-[#b5afa4]">
-                Author
+              <label className="mb-1 block text-xs font-medium text-[var(--text-secondary)]">
+                Tags (comma-separated)
               </label>
               <input
                 type="text"
                 disabled={saving}
-                value={author}
-                onChange={(e) => setAuthor(e.target.value)}
-                placeholder="Author name"
-                className="w-full rounded-xl border border-[#dfd9ce] bg-[#faf8f4] px-3.5 py-2.5 text-sm text-[#26241f] outline-none transition focus:border-[#a65e3b] dark:border-[#34302a] dark:bg-[#191715] dark:text-[#efeae2]"
+                value={tags}
+                onChange={(e) => setTags(e.target.value)}
+                placeholder="e.g. research, textbook, machine learning"
+                className="input-field"
               />
             </div>
-          </div>
 
-          <div>
-            <label className="mb-1 block text-xs font-medium text-[#68645c] dark:text-[#b5afa4]">
-              Tags (comma-separated)
-            </label>
-            <input
-              type="text"
+            <div>
+              <label className="mb-1 block text-xs font-medium text-[var(--text-secondary)]">
+                Description
+              </label>
+              <textarea
+                rows={3}
+                disabled={saving}
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                placeholder="Summary or reading context..."
+                className="textarea-field"
+              />
+            </div>
+
+            <CoverImageUpload
+              selectedFile={coverFile}
+              documentId={document.id}
+              hasExistingCover={Boolean(document.hasCover)}
+              coverUpdatedAt={document.coverUpdatedAt}
+              existingRemoved={coverRemoved}
               disabled={saving}
-              value={tags}
-              onChange={(e) => setTags(e.target.value)}
-              placeholder="e.g. research, textbook, machine learning"
-              className="w-full rounded-xl border border-[#dfd9ce] bg-[#faf8f4] px-3.5 py-2.5 text-sm text-[#26241f] outline-none transition focus:border-[#a65e3b] dark:border-[#34302a] dark:bg-[#191715] dark:text-[#efeae2]"
+              onSelectFile={(file) => {
+                setCoverFile(file);
+                setCoverRemoved(false);
+              }}
+              onRemove={() => {
+                setCoverFile(null);
+                setCoverRemoved(true);
+              }}
             />
           </div>
 
-          <div>
-            <label className="mb-1 block text-xs font-medium text-[#68645c] dark:text-[#b5afa4]">
-              Description
-            </label>
-            <textarea
-              rows={3}
-              disabled={saving}
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              placeholder="Summary or reading context..."
-              className="w-full rounded-xl border border-[#dfd9ce] bg-[#faf8f4] px-3.5 py-2.5 text-sm text-[#26241f] outline-none transition focus:border-[#a65e3b] dark:border-[#34302a] dark:bg-[#191715] dark:text-[#efeae2]"
-            />
-          </div>
-
-          <CoverImageUpload
-            selectedFile={coverFile}
-            documentId={document.id}
-            hasExistingCover={Boolean(document.hasCover)}
-            coverUpdatedAt={document.coverUpdatedAt}
-            existingRemoved={coverRemoved}
-            disabled={saving}
-            onSelectFile={(file) => {
-              setCoverFile(file);
-              setCoverRemoved(false);
-            }}
-            onRemove={() => {
-              setCoverFile(null);
-              setCoverRemoved(true);
-            }}
-          />
-
-          <div className="flex justify-end gap-2 pt-2">
+          <div className="flex justify-end gap-2 border-t border-[var(--border-default)] bg-[var(--bg-subtle)] px-6 py-3.5">
             <button
               type="button"
               onClick={onClose}
               disabled={saving}
-              className="rounded-xl border border-[#eae6dd] px-4 py-2.5 text-sm font-medium text-[#68645c] transition hover:bg-[#f3efe7] dark:border-[#312e29] dark:text-[#b5afa4] dark:hover:bg-[#292622]"
+              className="btn-secondary"
             >
               Cancel
             </button>
-            <button
-              type="submit"
-              disabled={saving}
-              className="flex items-center gap-2 rounded-xl bg-[#a65e3b] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#8d4d2f] disabled:opacity-50 dark:bg-[#c8764f]"
-            >
+            <button type="submit" disabled={saving} className="btn-primary">
               <Save size={15} />
               {saving ? "Saving..." : "Save Changes"}
             </button>
