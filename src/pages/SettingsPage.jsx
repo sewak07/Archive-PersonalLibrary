@@ -10,6 +10,9 @@ import {
   Archive,
   Info,
   LoaderCircle,
+  Smartphone,
+  RefreshCw,
+  CheckCircle2,
 } from "lucide-react";
 import { db, getStorageEstimate } from "../services/database.js";
 import {
@@ -28,8 +31,20 @@ import { formatFileSize } from "../utils/formatters.js";
 import ConfirmDialog from "../components/common/ConfirmDialog.jsx";
 
 export default function SettingsPage() {
-  const { settings, updateSettings, showToast } = useApp();
+  const {
+    settings,
+    updateSettings,
+    showToast,
+    isOnline,
+    canInstall,
+    isInstalled,
+    promptInstall,
+    pwaNeedRefresh,
+    applyPwaUpdate,
+    checkForUpdates,
+  } = useApp();
   const importInputRef = useRef(null);
+  const [checkingUpdate, setCheckingUpdate] = useState(false);
 
   const [storage, setStorage] = useState({
     supported: false,
@@ -188,7 +203,7 @@ export default function SettingsPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-8">
       <div className="border-b border-[var(--border-default)] pb-5">
-        <h1 className="font-serif text-3xl font-medium tracking-tight text-[var(--text-primary)]">
+        <h1 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
           Settings
         </h1>
         <p className="mt-1 text-sm text-[var(--text-secondary)]">
@@ -221,9 +236,9 @@ export default function SettingsPage() {
                   key={opt.id}
                   type="button"
                   onClick={() => updateSettings({ theme: opt.id })}
-                  className={`flex h-9 items-center justify-center gap-2 rounded-md text-xs font-medium transition-colors ${
+                  className={`flex h-9 items-center justify-center gap-2 rounded text-xs font-medium ${
                     active
-                      ? "bg-[var(--accent-soft)] text-[var(--accent)]"
+                      ? "bg-[var(--bg-subtle)] text-[var(--text-primary)]"
                       : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
                   }`}
                 >
@@ -300,6 +315,96 @@ export default function SettingsPage() {
         </div>
       </section>
 
+      {/* Application & Offline Status */}
+      <section className="grid grid-cols-1 gap-4 border-b border-[var(--border-default)] pb-8 md:grid-cols-12">
+        <div className="md:col-span-4">
+          <h2 className="text-sm font-semibold text-[var(--text-primary)]">
+            App &amp; Offline
+          </h2>
+          <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+            Install Archive on your device and check for application updates.
+          </p>
+        </div>
+
+        <div className="md:col-span-8">
+          <div className="surface-card divide-y divide-[var(--border-default)]">
+            <div className="flex flex-col justify-between gap-3 p-4 sm:flex-row sm:items-center">
+              <div>
+                <p className="text-sm font-medium text-[var(--text-primary)]">
+                  Desktop &amp; Mobile Installation
+                </p>
+                <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
+                  {isInstalled
+                    ? "Archive is running as an installed standalone application."
+                    : canInstall
+                    ? "Archive can be installed directly onto this device."
+                    : "To install manually, use your browser's address bar install icon or menu (Install App / Add to Home Screen)."}
+                </p>
+              </div>
+              {isInstalled ? (
+                <span className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[var(--border-default)] bg-[var(--bg-subtle)] px-3 py-1.5 text-xs font-medium text-[var(--success)]">
+                  <CheckCircle2 size={14} />
+                  Installed
+                </span>
+              ) : canInstall ? (
+                <button
+                  type="button"
+                  onClick={promptInstall}
+                  className="btn-primary h-9 shrink-0 text-xs"
+                >
+                  <Smartphone size={14} />
+                  Install Archive
+                </button>
+              ) : null}
+            </div>
+
+            <div className="flex flex-col justify-between gap-3 p-4 sm:flex-row sm:items-center">
+              <div>
+                <p className="text-sm font-medium text-[var(--text-primary)]">
+                  Offline Cache &amp; Updates
+                </p>
+                <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
+                  {pwaNeedRefresh
+                    ? "A new version is ready to activate. Updating preserves all IndexedDB PDFs and notes."
+                    : isOnline
+                    ? "App shell cached locally. Your PDFs stay stored in IndexedDB."
+                    : "Currently offline. Cached app shell and local IndexedDB are active."}
+                </p>
+              </div>
+              <div className="flex shrink-0 items-center gap-2">
+                {pwaNeedRefresh ? (
+                  <button
+                    type="button"
+                    onClick={applyPwaUpdate}
+                    className="btn-primary h-9 text-xs"
+                  >
+                    <RefreshCw size={14} />
+                    Update &amp; Reload
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={checkingUpdate || !isOnline}
+                    onClick={async () => {
+                      setCheckingUpdate(true);
+                      await checkForUpdates();
+                      setCheckingUpdate(false);
+                    }}
+                    className="btn-secondary h-9 text-xs"
+                  >
+                    <RefreshCw
+                      size={14}
+                      className={checkingUpdate ? "animate-spin" : ""}
+                    />
+                    {checkingUpdate ? "Checking..." : "Check for Updates"}
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Local Storage */}
       <section className="grid grid-cols-1 gap-4 border-b border-[var(--border-default)] pb-8 md:grid-cols-12">
         <div className="md:col-span-4">
@@ -316,19 +421,19 @@ export default function SettingsPage() {
             <div className="grid grid-cols-2 divide-x divide-y divide-[var(--border-default)] sm:grid-cols-4 sm:divide-y-0">
               <div className="p-4">
                 <p className="text-xs text-[var(--text-secondary)]">PDFs</p>
-                <p className="mt-1 font-serif text-xl font-medium tabular-nums">
+                <p className="mt-1 text-xl font-semibold tabular-nums">
                   {counts.docsCount}
                 </p>
               </div>
               <div className="p-4">
                 <p className="text-xs text-[var(--text-secondary)]">Notes</p>
-                <p className="mt-1 font-serif text-xl font-medium tabular-nums">
+                <p className="mt-1 text-xl font-semibold tabular-nums">
                   {counts.notesCount}
                 </p>
               </div>
               <div className="p-4">
                 <p className="text-xs text-[var(--text-secondary)]">Used</p>
-                <p className="mt-1 font-serif text-xl font-medium tabular-nums">
+                <p className="mt-1 text-xl font-semibold tabular-nums">
                   {storage.supported ? formatFileSize(storage.usage) : "N/A"}
                 </p>
               </div>
@@ -336,7 +441,7 @@ export default function SettingsPage() {
                 <p className="text-xs text-[var(--text-secondary)]">
                   Available
                 </p>
-                <p className="mt-1 font-serif text-xl font-medium tabular-nums">
+                <p className="mt-1 text-xl font-semibold tabular-nums">
                   {storage.supported ? formatFileSize(remainingStorage) : "N/A"}
                 </p>
               </div>
@@ -374,10 +479,10 @@ export default function SettingsPage() {
         </div>
 
         <div className="space-y-4 md:col-span-8">
-          <div className="flex items-start gap-2.5 rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] p-3.5 text-xs leading-relaxed text-[var(--text-primary)]">
+          <div className="flex items-start gap-2.5 rounded-md border border-[var(--border-default)] bg-[var(--bg-subtle)] p-3.5 text-xs leading-relaxed text-[var(--text-secondary)]">
             <Info
               size={15}
-              className="mt-0.5 shrink-0 text-[var(--accent)]"
+              className="mt-0.5 shrink-0 text-[var(--text-muted)]"
             />
             <p>
               All PDFs, cover images, reading progress, bookmarks, and notes are

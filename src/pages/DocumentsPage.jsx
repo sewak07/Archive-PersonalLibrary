@@ -127,15 +127,15 @@ export default function DocumentsPage({
       {/* Header */}
       <div className="flex flex-col justify-between gap-4 border-b border-[var(--border-default)] pb-5 sm:flex-row sm:items-end">
         <div>
-          <div className="flex items-baseline gap-2.5">
-            <h1 className="font-serif text-3xl font-medium tracking-tight text-[var(--text-primary)]">
+          <div className="flex items-baseline gap-2">
+            <h1 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
               {title}
             </h1>
-            <span className="text-sm font-medium tabular-nums text-[var(--text-muted)]">
-              ({filteredDocs.length})
+            <span className="text-[13px] font-medium tabular-nums text-[var(--text-muted)]">
+              {filteredDocs.length}
             </span>
           </div>
-          <p className="mt-1 text-sm text-[var(--text-secondary)]">
+          <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
             {subtitle}
           </p>
         </div>
@@ -145,7 +145,7 @@ export default function DocumentsPage({
           onClick={() => openUploadModal(fixedCategory || "Learning")}
           className="btn-primary shrink-0"
         >
-          <Plus size={16} />
+          <Plus size={15} />
           Add PDF
         </button>
       </div>
@@ -163,7 +163,7 @@ export default function DocumentsPage({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Filter by title, author, or tag..."
-              className="input-field h-9 pl-9 text-xs sm:text-sm"
+              className="input-field h-9 pl-9 text-xs"
             />
           </div>
 
@@ -171,7 +171,7 @@ export default function DocumentsPage({
             <div
               role="tablist"
               aria-label="Filter by category"
-              className="inline-flex w-fit rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)] p-0.5"
+              className="inline-flex w-fit rounded-md border border-[var(--border-default)] bg-[var(--bg-subtle)] p-0.5"
             >
               {["All", ...PDF_CATEGORIES].map((cat) => {
                 const active = selectedCategory === cat;
@@ -182,9 +182,9 @@ export default function DocumentsPage({
                     role="tab"
                     aria-selected={active}
                     onClick={() => setSelectedCategory(cat)}
-                    className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
+                    className={`rounded px-2.5 py-1 text-xs font-medium ${
                       active
-                        ? "bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs"
+                        ? "bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-sm"
                         : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                     }`}
                   >
@@ -197,13 +197,13 @@ export default function DocumentsPage({
         </div>
 
         <div className="flex items-center justify-between gap-2 sm:justify-end">
-          <div className="flex h-9 items-center gap-1.5 rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] px-2.5">
+          <div className="flex h-9 items-center gap-2 rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] px-2.5">
             <ArrowUpDown size={13} className="text-[var(--text-muted)]" />
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
               aria-label="Sort documents"
-              className="bg-transparent text-xs font-medium text-[var(--text-primary)]"
+              className="bg-transparent text-xs font-medium text-[var(--text-primary)] outline-none"
             >
               <option value="newest">Newest first</option>
               <option value="oldest">Oldest first</option>
@@ -212,13 +212,13 @@ export default function DocumentsPage({
             </select>
           </div>
 
-          <div className="inline-flex h-9 rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)] p-0.5">
+          <div className="inline-flex h-9 rounded-md border border-[var(--border-default)] bg-[var(--bg-subtle)] p-0.5">
             <button
               type="button"
               onClick={() => setViewMode("grid")}
-              className={`inline-flex items-center justify-center rounded-md px-2.5 transition-colors ${
+              className={`inline-flex items-center justify-center rounded px-2.5 ${
                 viewMode === "grid"
-                  ? "bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs"
+                  ? "bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-sm"
                   : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
               }`}
               aria-label="Grid view"
@@ -229,9 +229,9 @@ export default function DocumentsPage({
             <button
               type="button"
               onClick={() => setViewMode("list")}
-              className={`inline-flex items-center justify-center rounded-md px-2.5 transition-colors ${
+              className={`inline-flex items-center justify-center rounded px-2.5 ${
                 viewMode === "list"
-                  ? "bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs"
+                  ? "bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-sm"
                   : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
               }`}
               aria-label="List view"
@@ -246,7 +246,7 @@ export default function DocumentsPage({
       {/* Document Collection */}
       {loading ? (
         <div className="flex items-center justify-center py-20 text-[var(--text-secondary)]">
-          <LoaderCircle size={20} className="mr-2.5 animate-spin" />
+          <LoaderCircle size={18} className="mr-2 animate-spin" />
           <span className="text-sm">Loading library...</span>
         </div>
       ) : filteredDocs.length > 0 ? (

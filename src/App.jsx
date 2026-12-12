@@ -16,8 +16,8 @@ const SettingsPage = lazy(() => import("./pages/SettingsPage.jsx"));
 
 function PageFallback() {
   return (
-    <div className="flex min-h-[50vh] items-center justify-center text-[#68645c]">
-      <LoaderCircle size={22} className="mr-2.5 animate-spin text-[#a65e3b]" />
+    <div className="flex min-h-[50vh] items-center justify-center text-[var(--text-secondary)]">
+      <LoaderCircle size={20} className="mr-2.5 animate-spin text-[var(--text-muted)]" />
       <span className="text-sm">Loading...</span>
     </div>
   );

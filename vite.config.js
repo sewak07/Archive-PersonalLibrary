@@ -9,23 +9,20 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: "prompt",
-      includeAssets: [
-        "favicon.svg",
-        "apple-touch-icon.png",
-        "pwa-192.png",
-        "pwa-512.png",
-      ],
       manifest: {
+        id: "/",
         name: "Archive — Personal PDF & Learning Library",
         short_name: "Archive",
         description:
           "Your offline-first personal PDF reading room, bookmarks, and study notes.",
-        theme_color: "#FAF8F4",
-        background_color: "#FAF8F4",
+        theme_color: "#f7f7f8",
+        background_color: "#f7f7f8",
         display: "standalone",
+        display_override: ["standalone", "minimal-ui"],
         orientation: "any",
         start_url: "/",
         scope: "/",
+        categories: ["education", "productivity", "books"],
         icons: [
           {
             src: "/pwa-192.png",
@@ -37,7 +34,13 @@ export default defineConfig({
             src: "/pwa-512.png",
             sizes: "512x512",
             type: "image/png",
-            purpose: "any maskable",
+            purpose: "any",
+          },
+          {
+            src: "/pwa-maskable-512.png",
+            sizes: "512x512",
+            type: "image/png",
+            purpose: "maskable",
           },
         ],
       },
@@ -45,6 +48,7 @@ export default defineConfig({
         globPatterns: ["**/*.{js,mjs,css,html,ico,png,svg,webp,woff2}"],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         navigateFallback: "/index.html",
+        navigateFallbackDenylist: [/^\/api\//],
         cleanupOutdatedCaches: true,
       },
     }),

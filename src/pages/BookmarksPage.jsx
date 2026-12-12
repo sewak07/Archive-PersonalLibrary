@@ -60,10 +60,10 @@ export default function BookmarksPage() {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 border-b border-[var(--border-default)] pb-5 sm:flex-row sm:items-end">
         <div>
-          <h1 className="font-serif text-3xl font-medium tracking-tight text-[var(--text-primary)]">
+          <h1 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
             Bookmarks
           </h1>
-          <p className="mt-1 text-sm text-[var(--text-secondary)]">
+          <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
             Saved documents and specific pages marked for quick reference.
           </p>
         </div>
@@ -71,7 +71,7 @@ export default function BookmarksPage() {
         <div
           role="tablist"
           aria-label="Filter bookmarks"
-          className="inline-flex w-fit rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)] p-0.5"
+          className="inline-flex w-fit rounded-md border border-[var(--border-default)] bg-[var(--bg-subtle)] p-0.5"
         >
           {[
             { id: "all", label: "All" },
@@ -86,9 +86,9 @@ export default function BookmarksPage() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setFilter(tab.id)}
-                className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
+                className={`rounded px-2.5 py-1 text-xs font-medium ${
                   active
-                    ? "bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs"
+                    ? "bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-sm"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 }`}
               >
@@ -101,7 +101,7 @@ export default function BookmarksPage() {
 
       {loading ? (
         <div className="flex items-center justify-center py-20 text-[var(--text-secondary)]">
-          <LoaderCircle size={20} className="mr-2.5 animate-spin" />
+          <LoaderCircle size={18} className="mr-2 animate-spin" />
           <span className="text-sm">Loading bookmarks...</span>
         </div>
       ) : filtered.length > 0 ? (
@@ -115,27 +115,27 @@ export default function BookmarksPage() {
             return (
               <div
                 key={bm.id}
-                className="flex flex-col justify-between gap-3 px-4 py-3.5 transition-colors hover:bg-[var(--bg-subtle)]/50 sm:flex-row sm:items-center"
+                className="flex flex-col justify-between gap-3 px-4 py-3.5 sm:flex-row sm:items-center"
               >
                 <div className="flex min-w-0 items-center gap-3.5">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[var(--border-default)] bg-[var(--bg-subtle)] text-[var(--accent)]">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded border border-[var(--border-default)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]">
                     {isPage ? (
-                      <Bookmark size={16} className="fill-current" />
+                      <Bookmark size={15} className="fill-current" />
                     ) : (
-                      <FileText size={16} />
+                      <FileText size={15} />
                     )}
                   </div>
 
                   <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2 text-xs">
-                      <span className="font-medium text-[var(--accent)]">
+                    <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                      <span className="font-medium tracking-wide text-[var(--text-muted)] uppercase">
                         {bm.document.category}
                       </span>
-                      <span className="text-[var(--text-muted)]">•</span>
+                      <span className="text-[var(--text-muted)]">·</span>
                       <span className="text-[var(--text-secondary)]">
                         {isPage ? `Page ${bm.pageNumber}` : "Document"}
                       </span>
-                      <span className="text-[var(--text-muted)]">•</span>
+                      <span className="text-[var(--text-muted)]">·</span>
                       <span className="tabular-nums text-[var(--text-muted)]">
                         {formatDate(bm.createdAt)}
                       </span>
@@ -143,7 +143,7 @@ export default function BookmarksPage() {
 
                     <NavLink
                       to={targetUrl}
-                      className="mt-0.5 block truncate font-serif text-base font-medium text-[var(--text-primary)] hover:text-[var(--accent)]"
+                      className="mt-0.5 block truncate text-[13px] font-medium text-[var(--text-primary)] hover:underline hover:underline-offset-2"
                     >
                       {bm.document.title}
                     </NavLink>
@@ -162,7 +162,7 @@ export default function BookmarksPage() {
                   <button
                     type="button"
                     onClick={() => handleRemove(bm)}
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-muted)] transition-colors hover:border-red-200 hover:bg-red-50 hover:text-[var(--danger)] dark:hover:border-red-900/50 dark:hover:bg-red-950/30"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:border-red-200 hover:bg-red-50 hover:text-[var(--danger)] dark:hover:border-red-900/50 dark:hover:bg-red-950/30"
                     title="Remove bookmark"
                     aria-label="Remove bookmark"
                   >
@@ -180,7 +180,7 @@ export default function BookmarksPage() {
           description="Bookmark documents in the library or specific pages inside the PDF reader."
           action={
             <NavLink to="/documents" className="btn-primary">
-              Browse Documents
+              Browse documents
             </NavLink>
           }
         />

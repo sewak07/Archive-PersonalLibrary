@@ -183,7 +183,7 @@ function AddPdfModalContent({
           <div>
             <h2
               id="add-pdf-modal-title"
-              className="font-serif text-xl font-medium text-[var(--text-primary)]"
+              className="text-lg font-semibold tracking-tight text-[var(--text-primary)]"
             >
               Add PDFs
             </h2>
@@ -234,7 +234,7 @@ function AddPdfModalContent({
               className={`flex cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed px-6 py-7 text-center transition-colors ${
                 dragActive
                   ? "border-[var(--accent)] bg-[var(--accent-soft)]"
-                  : "border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:border-[var(--accent)]"
+                  : "border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:border-[var(--text-muted)]"
               }`}
             >
               <input
@@ -317,7 +317,7 @@ function AddPdfModalContent({
                           type="button"
                           disabled={uploading}
                           onClick={() => applyCategoryToAll(cat)}
-                          className="rounded border border-[var(--border-default)] px-2 py-0.5 text-xs text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                          className="rounded border border-[var(--border-default)] px-2 py-0.5 text-xs text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
                         >
                           {cat}
                         </button>

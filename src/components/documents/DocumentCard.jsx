@@ -61,9 +61,9 @@ export default function DocumentCard({
           setMenuOpen(false);
           onEdit?.(doc);
         }}
-        className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left text-xs font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-subtle)]"
+        className="flex w-full items-center gap-2 rounded px-2.5 py-2 text-left text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
       >
-        <Pencil size={14} className="text-[var(--text-secondary)]" />
+        <Pencil size={13} className="text-[var(--text-secondary)]" />
         Edit information
       </button>
       <button
@@ -73,9 +73,9 @@ export default function DocumentCard({
           setMenuOpen(false);
           onExportPdf?.(doc);
         }}
-        className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left text-xs font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-subtle)]"
+        className="flex w-full items-center gap-2 rounded px-2.5 py-2 text-left text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
       >
-        <Download size={14} className="text-[var(--text-secondary)]" />
+        <Download size={13} className="text-[var(--text-secondary)]" />
         Export PDF
       </button>
       <div className="my-1 border-t border-[var(--border-default)]" />
@@ -86,9 +86,9 @@ export default function DocumentCard({
           setMenuOpen(false);
           onDelete?.(doc);
         }}
-        className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left text-xs font-medium text-[var(--danger)] transition-colors hover:bg-red-50 dark:hover:bg-red-950/30"
+        className="flex w-full items-center gap-2 rounded px-2.5 py-2 text-left text-xs font-medium text-[var(--danger)] hover:bg-red-50 dark:hover:bg-red-950/30"
       >
-        <Trash2 size={14} />
+        <Trash2 size={13} />
         Delete document
       </button>
     </div>
@@ -96,11 +96,11 @@ export default function DocumentCard({
 
   if (viewMode === "list") {
     return (
-      <article className="flex flex-col justify-between gap-3 px-4 py-3.5 transition-colors hover:bg-[var(--bg-subtle)]/50 sm:flex-row sm:items-center">
+      <article className="flex flex-col justify-between gap-3 px-4 py-3.5 sm:flex-row sm:items-center">
         <div className="flex min-w-0 flex-1 items-center gap-3.5">
           <NavLink
             to={readerHref}
-            className="flex h-14 w-11 shrink-0 items-center justify-center overflow-hidden rounded-md border border-[var(--border-default)] bg-[var(--bg-subtle)] text-[var(--accent)]"
+            className="flex h-14 w-10 shrink-0 items-center justify-center overflow-hidden rounded border border-[var(--border-default)] bg-[var(--bg-subtle)] text-[var(--text-muted)]"
             aria-label={`Open ${doc.title}`}
           >
             {coverUrl ? (
@@ -111,37 +111,37 @@ export default function DocumentCard({
                 loading="lazy"
               />
             ) : (
-              <FileText size={18} strokeWidth={1.6} />
+              <FileText size={17} strokeWidth={1.6} />
             )}
           </NavLink>
 
           <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs">
-              <span className="font-medium text-[var(--accent)]">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px]">
+              <span className="font-medium tracking-wide text-[var(--text-muted)] uppercase">
                 {doc.category}
               </span>
               {doc.author && (
                 <span className="truncate text-[var(--text-secondary)]">
-                  • {doc.author}
+                  · {doc.author}
                 </span>
               )}
             </div>
 
             <NavLink
               to={readerHref}
-              className="mt-0.5 block truncate font-serif text-base font-medium text-[var(--text-primary)] hover:text-[var(--accent)]"
+              className="mt-0.5 block truncate text-[13px] font-medium text-[var(--text-primary)] hover:underline hover:underline-offset-2"
             >
               {doc.title}
             </NavLink>
 
-            <div className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs tabular-nums text-[var(--text-muted)]">
+            <div className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] tabular-nums text-[var(--text-muted)]">
               <span>{formatFileSize(doc.fileSize)}</span>
-              <span>•</span>
+              <span>·</span>
               <span>Added {formatDate(doc.createdAt)}</span>
               {progress > 0 && (
                 <>
-                  <span>•</span>
-                  <span className="font-medium text-[var(--accent)]">
+                  <span>·</span>
+                  <span className="font-medium text-[var(--text-secondary)]">
                     {progress}% read
                   </span>
                 </>
@@ -154,9 +154,9 @@ export default function DocumentCard({
           <button
             type="button"
             onClick={() => onToggleBookmark?.(doc)}
-            className={`inline-flex h-8 w-8 items-center justify-center rounded-md border transition-colors ${
+            className={`inline-flex h-8 w-8 items-center justify-center rounded-md border ${
               doc.isBookmarked
-                ? "border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                ? "border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)]"
                 : "border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
             }`}
             title={doc.isBookmarked ? "Remove bookmark" : "Bookmark document"}
@@ -165,7 +165,7 @@ export default function DocumentCard({
             }
           >
             <Bookmark
-              size={15}
+              size={14}
               className={doc.isBookmarked ? "fill-current" : ""}
             />
           </button>
@@ -179,7 +179,7 @@ export default function DocumentCard({
             <button
               type="button"
               onClick={() => setMenuOpen((o) => !o)}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
               aria-label="More options"
               aria-expanded={menuOpen}
             >
@@ -193,7 +193,7 @@ export default function DocumentCard({
   }
 
   return (
-    <article className="surface-card flex flex-col overflow-hidden transition-colors hover:border-[var(--border-strong)]">
+    <article className="surface-card flex flex-col overflow-hidden">
       {/* Cover Preview */}
       <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-default)] bg-[var(--bg-subtle)]">
         <NavLink
@@ -209,13 +209,13 @@ export default function DocumentCard({
               loading="lazy"
             />
           ) : (
-            <div className="flex h-16 w-12 flex-col items-center justify-center rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)]">
+            <div className="flex h-16 w-12 flex-col items-center justify-center rounded border border-[var(--border-default)] bg-[var(--bg-surface)]">
               <FileText
                 size={22}
                 strokeWidth={1.6}
-                className="text-[var(--accent)]"
+                className="text-[var(--text-muted)]"
               />
-              <span className="mt-0.5 text-[9px] font-semibold tracking-wider text-[var(--text-muted)]">
+              <span className="mt-0.5 text-[9px] font-medium tracking-wider text-[var(--text-muted)]">
                 PDF
               </span>
             </div>
@@ -227,10 +227,10 @@ export default function DocumentCard({
           <button
             type="button"
             onClick={() => onToggleBookmark?.(doc)}
-            className={`inline-flex h-7 w-7 items-center justify-center rounded-md border shadow-xs transition-colors ${
+            className={`inline-flex h-7 w-7 items-center justify-center rounded-md border ${
               doc.isBookmarked
-                ? "border-[var(--accent-border)] bg-[var(--bg-surface)] text-[var(--accent)]"
-                : "border-[var(--border-default)] bg-[var(--bg-surface)]/95 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                ? "border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)]"
+                : "border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
             }`}
             title={doc.isBookmarked ? "Remove bookmark" : "Bookmark document"}
             aria-label={
@@ -238,7 +238,7 @@ export default function DocumentCard({
             }
           >
             <Bookmark
-              size={14}
+              size={13}
               className={doc.isBookmarked ? "fill-current" : ""}
             />
           </button>
@@ -247,7 +247,7 @@ export default function DocumentCard({
             <button
               type="button"
               onClick={() => setMenuOpen((o) => !o)}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)]/95 text-[var(--text-secondary)] shadow-xs transition-colors hover:text-[var(--text-primary)]"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               aria-label="More options"
               aria-expanded={menuOpen}
             >
@@ -260,13 +260,13 @@ export default function DocumentCard({
 
       {/* Document Info */}
       <div className="flex flex-1 flex-col p-4">
-        <span className="text-[11px] font-medium text-[var(--accent)]">
+        <span className="text-[10px] font-medium tracking-[0.08em] text-[var(--text-muted)] uppercase">
           {doc.category}
         </span>
 
         <NavLink
           to={readerHref}
-          className="mt-1 line-clamp-2 font-serif text-[17px] font-medium leading-snug text-[var(--text-primary)] hover:text-[var(--accent)]"
+          className="mt-1.5 line-clamp-2 text-[15px] font-medium leading-snug text-[var(--text-primary)] hover:underline hover:underline-offset-2"
         >
           {doc.title}
         </NavLink>
@@ -288,13 +288,13 @@ export default function DocumentCard({
             {doc.tags.slice(0, 3).map((tag) => (
               <span
                 key={tag}
-                className="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[11px] text-[var(--text-secondary)]"
+                className="rounded border border-[var(--border-default)] px-1.5 py-0.5 text-[10px] text-[var(--text-secondary)]"
               >
                 {tag}
               </span>
             ))}
             {doc.tags.length > 3 && (
-              <span className="text-[11px] text-[var(--text-muted)]">
+              <span className="px-1 text-[10px] text-[var(--text-muted)]">
                 +{doc.tags.length - 3}
               </span>
             )}
@@ -304,7 +304,7 @@ export default function DocumentCard({
         <div className="mt-auto pt-4">
           {progress > 0 && (
             <div className="mb-3">
-              <div className="mb-1 flex justify-between text-[11px] tabular-nums text-[var(--text-secondary)]">
+              <div className="mb-1.5 flex justify-between text-[11px] tabular-nums text-[var(--text-secondary)]">
                 <span>
                   Page {doc.readingProgress?.currentPage || 1} of{" "}
                   {doc.readingProgress?.totalPages || "—"}
@@ -313,14 +313,14 @@ export default function DocumentCard({
               </div>
               <div className="h-1 overflow-hidden rounded-full bg-[var(--bg-subtle)]">
                 <div
-                  className="h-full rounded-full bg-[var(--accent)]"
+                  className="h-full rounded-full bg-[var(--text-primary)]"
                   style={{ width: `${progress}%` }}
                 />
               </div>
             </div>
           )}
 
-          <div className="flex items-center justify-between border-t border-[var(--border-default)] pt-3 text-xs tabular-nums text-[var(--text-muted)]">
+          <div className="flex items-center justify-between border-t border-[var(--border-default)] pt-3 text-[11px] tabular-nums text-[var(--text-muted)]">
             <span>{formatFileSize(doc.fileSize)}</span>
             <span>{formatDate(doc.createdAt)}</span>
           </div>

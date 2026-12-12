@@ -515,7 +515,7 @@ function PdfReaderContent({ id }) {
             </button>
 
             <div className="min-w-0">
-              <h1 className="truncate font-serif text-sm font-medium sm:text-base">
+              <h1 className="truncate text-[13px] font-medium sm:text-sm">
                 {docMeta?.title ||
                   (loadError ? "Document unavailable" : "Loading PDF...")}
               </h1>
@@ -654,7 +654,7 @@ function PdfReaderContent({ id }) {
               onClick={() => setSidePanelOpen((o) => !o)}
               className={`inline-flex h-8 w-8 items-center justify-center rounded-md border transition-colors ${
                 sidePanelOpen
-                  ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                  ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--text-on-accent)]"
                   : "border-[var(--border-default)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
               }`}
               title="Toggle notes & bookmarks panel"

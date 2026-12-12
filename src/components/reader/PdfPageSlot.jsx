@@ -73,7 +73,7 @@ const PdfPageSlot = memo(function PdfPageSlot({
         width: pageWidth,
         minHeight: placeholderHeight,
       }}
-      className="mx-auto shrink-0 overflow-hidden rounded-[4px] bg-white shadow-[0_1px_4px_rgba(0,0,0,0.08)] ring-1 ring-black/8 dark:ring-white/10"
+      className="mx-auto shrink-0 overflow-hidden rounded bg-white shadow-[0_1px_3px_rgba(0,0,0,0.08)] ring-1 ring-black/8 dark:ring-white/10"
     >
       {shouldRenderPage ? (
         <Page
@@ -92,9 +92,9 @@ const PdfPageSlot = memo(function PdfPageSlot({
           loading={
             <div
               style={{ height: placeholderHeight }}
-              className="flex items-center justify-center gap-2 bg-white text-xs text-[#8a8479]"
+              className="flex items-center justify-center gap-2 bg-white text-xs text-[var(--text-muted)]"
             >
-              <LoaderCircle size={15} className="animate-spin text-[#9e5230]" />
+              <LoaderCircle size={15} className="animate-spin" />
               <span>Loading page {pageNumber}...</span>
             </div>
           }
@@ -102,7 +102,7 @@ const PdfPageSlot = memo(function PdfPageSlot({
       ) : (
         <div
           style={{ height: placeholderHeight }}
-          className="flex items-center justify-center bg-white text-xs text-[#b0aa9f]"
+          className="flex items-center justify-center bg-white text-xs text-[var(--text-muted)]"
         >
           Page {pageNumber}
         </div>

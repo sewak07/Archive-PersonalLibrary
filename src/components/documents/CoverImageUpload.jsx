@@ -121,10 +121,10 @@ export default function CoverImageUpload({
             setDragActive(false);
           }}
           onDrop={handleDrop}
-          className={`overflow-hidden rounded-lg border transition-colors ${
+          className={`overflow-hidden rounded-md border ${
             dragActive
-              ? "border-[var(--accent)] ring-2 ring-[var(--accent)]/20"
-              : "border-[var(--border-strong)]"
+              ? "border-[var(--text-primary)] ring-2 ring-[var(--text-primary)]/10"
+              : "border-[var(--border-default)]"
           }`}
         >
           <div className="aspect-[16/9] max-h-40 w-full bg-[var(--bg-subtle)]">
@@ -176,14 +176,14 @@ export default function CoverImageUpload({
             setDragActive(false);
           }}
           onDrop={handleDrop}
-          className={`flex flex-col items-center justify-between gap-3 rounded-lg border border-dashed px-3.5 py-3 transition-colors sm:flex-row ${
+          className={`flex flex-col items-center justify-between gap-3 rounded-md border border-dashed px-3.5 py-3 sm:flex-row ${
             dragActive
-              ? "border-[var(--accent)] bg-[var(--accent-soft)]"
+              ? "border-[var(--text-primary)] bg-[var(--bg-subtle)]"
               : "border-[var(--border-strong)] bg-[var(--bg-surface)]"
           }`}
         >
           <div className="flex items-center gap-3 text-center sm:text-left">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[var(--border-default)] bg-[var(--bg-subtle)] text-[var(--accent)]">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded border border-[var(--border-default)] bg-[var(--bg-subtle)] text-[var(--text-muted)]">
               <ImagePlus size={17} />
             </div>
             <div>

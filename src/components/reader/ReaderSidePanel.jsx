@@ -100,13 +100,13 @@ export default function ReaderSidePanel({
   return (
     <aside className="flex h-full w-full flex-col border-l border-[var(--border-default)] bg-[var(--bg-surface)] sm:w-84">
       <div className="flex items-center justify-between border-b border-[var(--border-default)] px-3.5 py-2.5">
-        <div className="inline-flex rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)] p-0.5">
+        <div className="inline-flex rounded-md border border-[var(--border-default)] bg-[var(--bg-subtle)] p-0.5">
           <button
             type="button"
             onClick={() => setActiveTab("notes")}
-            className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
+            className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-xs font-medium ${
               activeTab === "notes"
-                ? "bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs"
+                ? "bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-sm"
                 : "text-[var(--text-secondary)]"
             }`}
           >
@@ -116,9 +116,9 @@ export default function ReaderSidePanel({
           <button
             type="button"
             onClick={() => setActiveTab("bookmarks")}
-            className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
+            className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-xs font-medium ${
               activeTab === "bookmarks"
-                ? "bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs"
+                ? "bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-sm"
                 : "text-[var(--text-secondary)]"
             }`}
           >
@@ -225,7 +225,7 @@ export default function ReaderSidePanel({
                               setEditTitle(note.title || "");
                               setEditContent(note.content || "");
                             }}
-                            className="text-left text-xs font-semibold text-[var(--text-primary)] hover:text-[var(--accent)]"
+                            className="text-left text-xs font-semibold text-[var(--text-primary)] hover:underline hover:underline-offset-2"
                           >
                             {note.title}
                           </button>
@@ -249,7 +249,7 @@ export default function ReaderSidePanel({
                             <button
                               type="button"
                               onClick={() => onJumpToPage?.(note.pageNumber)}
-                              className="inline-flex items-center gap-0.5 font-medium text-[var(--accent)] hover:underline"
+                              className="inline-flex items-center gap-0.5 font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:underline"
                             >
                               Page {note.pageNumber}
                               <ArrowUpRight size={11} />
@@ -288,11 +288,11 @@ export default function ReaderSidePanel({
                     <button
                       type="button"
                       onClick={() => onJumpToPage?.(bm.pageNumber)}
-                      className="flex flex-1 items-center gap-2 text-left text-xs font-medium text-[var(--text-primary)] hover:text-[var(--accent)]"
+                      className="flex flex-1 items-center gap-2 text-left text-xs font-medium text-[var(--text-primary)] hover:underline hover:underline-offset-2"
                     >
                       <Bookmark
                         size={13}
-                        className="fill-current text-[var(--accent)]"
+                        className="fill-current text-[var(--text-secondary)]"
                       />
                       <span>Page {bm.pageNumber}</span>
                     </button>

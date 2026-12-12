@@ -82,7 +82,7 @@ function EditDocumentForm({ document, onClose }) {
         <div className="flex items-center justify-between border-b border-[var(--border-default)] px-6 py-4">
           <h3
             id="edit-doc-title"
-            className="font-serif text-xl font-medium text-[var(--text-primary)]"
+            className="text-lg font-semibold tracking-tight text-[var(--text-primary)]"
           >
             Edit Document Info
           </h3>

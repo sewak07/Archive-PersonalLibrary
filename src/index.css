@@ -4,56 +4,60 @@
 
 @layer base {
   :root {
-    --font-sans: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    --font-serif: "Newsreader", Georgia, Cambria, "Times New Roman", serif;
+    --font-sans: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont,
+      "Segoe UI", Roboto, sans-serif;
 
-    --bg-canvas: #f8f6f1;
+    --bg-canvas: #f7f7f8;
     --bg-surface: #ffffff;
-    --bg-sidebar: #f3f0ea;
-    --bg-subtle: #f4f1ea;
-    --bg-hover: #ece8df;
-    --bg-reader: #ece8df;
+    --bg-sidebar: #fbfbfc;
+    --bg-subtle: #f4f4f5;
+    --bg-hover: #eeeef0;
+    --bg-reader: #e9e9ec;
 
-    --border-default: #e5e1d8;
-    --border-strong: #d4cec2;
+    --border-default: #e4e4e7;
+    --border-strong: #d4d4d8;
 
-    --text-primary: #1f1d19;
-    --text-secondary: #5e5a52;
-    --text-muted: #8a8479;
+    --text-primary: #18181b;
+    --text-secondary: #52525b;
+    --text-muted: #71717a;
+    --text-on-accent: #ffffff;
+    --text-on-danger: #ffffff;
 
-    --accent: #9e5230;
-    --accent-hover: #854224;
-    --accent-soft: #f5eae4;
-    --accent-border: #e5ccc0;
+    --accent: #18181b;
+    --accent-hover: #27272a;
+    --accent-soft: #f4f4f5;
+    --accent-border: #d4d4d8;
 
-    --success: #2e6f4e;
-    --warning: #9a671f;
-    --danger: #b83a32;
+    --success: #15803d;
+    --warning: #b45309;
+    --danger: #b91c1c;
   }
 
   .dark {
-    --bg-canvas: #141311;
-    --bg-surface: #1c1b18;
-    --bg-sidebar: #181714;
-    --bg-subtle: #23211d;
-    --bg-hover: #2b2823;
-    --bg-reader: #0f0e0d;
+    --bg-canvas: #09090b;
+    --bg-surface: #111113;
+    --bg-sidebar: #0c0c0e;
+    --bg-subtle: #18181b;
+    --bg-hover: #202024;
+    --bg-reader: #050506;
 
-    --border-default: #2c2924;
-    --border-strong: #3b3730;
+    --border-default: #27272a;
+    --border-strong: #3f3f46;
 
-    --text-primary: #efeae2;
-    --text-secondary: #aca69b;
-    --text-muted: #7d776d;
+    --text-primary: #f4f4f5;
+    --text-secondary: #a1a1aa;
+    --text-muted: #8b8b93;
+    --text-on-accent: #09090b;
+    --text-on-danger: #18181b;
 
-    --accent: #c8764f;
-    --accent-hover: #d88862;
-    --accent-soft: #2a201b;
-    --accent-border: #483226;
+    --accent: #fafafa;
+    --accent-hover: #e4e4e7;
+    --accent-soft: #1f1f23;
+    --accent-border: #3f3f46;
 
-    --success: #4d9b72;
-    --warning: #d3963c;
-    --danger: #dc5b53;
+    --success: #4ade80;
+    --warning: #fbbf24;
+    --danger: #f87171;
   }
 
   html {
@@ -73,10 +77,6 @@
     overflow-x: hidden;
   }
 
-  .font-serif {
-    font-family: var(--font-serif);
-  }
-
   button:not(:disabled),
   a[href],
   select:not(:disabled),
@@ -85,7 +85,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--text-primary);
     outline-offset: 2px;
   }
 
@@ -94,26 +94,35 @@
   select:focus-visible {
     outline: none;
   }
+
+  ::selection {
+    background: color-mix(in srgb, var(--text-primary) 16%, transparent);
+  }
+
+  input,
+  textarea {
+    caret-color: var(--text-primary);
+  }
 }
 
 @layer components {
   .surface-card {
     background-color: var(--bg-surface);
     border: 1px solid var(--border-default);
-    border-radius: 0.75rem;
+    border-radius: 0.625rem;
   }
 
   .input-field {
-    height: 2.5rem;
+    height: 2.25rem;
     width: 100%;
-    border-radius: 0.5rem;
-    border: 1px solid var(--border-strong);
+    border-radius: 0.375rem;
+    border: 1px solid var(--border-default);
     background-color: var(--bg-surface);
     padding: 0 0.75rem;
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
     line-height: 1.25rem;
     color: var(--text-primary);
-    transition: border-color 150ms ease, box-shadow 150ms ease;
+    transition: border-color 120ms ease, box-shadow 120ms ease;
   }
 
   .input-field::placeholder {
@@ -121,25 +130,25 @@
   }
 
   .input-field:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
+    border-color: var(--text-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--text-primary) 8%, transparent);
   }
 
   .input-field:disabled {
-    opacity: 0.55;
+    opacity: 0.5;
     cursor: not-allowed;
   }
 
   .textarea-field {
     width: 100%;
-    border-radius: 0.5rem;
-    border: 1px solid var(--border-strong);
+    border-radius: 0.375rem;
+    border: 1px solid var(--border-default);
     background-color: var(--bg-surface);
     padding: 0.625rem 0.75rem;
-    font-size: 0.875rem;
-    line-height: 1.5;
+    font-size: 0.8125rem;
+    line-height: 1.55;
     color: var(--text-primary);
-    transition: border-color 150ms ease, box-shadow 150ms ease;
+    transition: border-color 120ms ease, box-shadow 120ms ease;
   }
 
   .textarea-field::placeholder {
@@ -147,8 +156,8 @@
   }
 
   .textarea-field:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
+    border-color: var(--text-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--text-primary) 8%, transparent);
   }
 
   .btn-primary {
@@ -156,14 +165,14 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    height: 2.375rem;
-    padding: 0 1rem;
-    border-radius: 0.5rem;
+    height: 2.25rem;
+    padding: 0 0.875rem;
+    border-radius: 0.375rem;
     background-color: var(--accent);
-    color: #ffffff;
-    font-size: 0.875rem;
+    color: var(--text-on-accent);
+    font-size: 0.8125rem;
     font-weight: 500;
-    transition: background-color 150ms ease, opacity 150ms ease;
+    transition: background-color 120ms ease, opacity 120ms ease;
   }
 
   .btn-primary:hover:not(:disabled) {
@@ -171,7 +180,7 @@
   }
 
   .btn-primary:disabled {
-    opacity: 0.5;
+    opacity: 0.45;
     cursor: not-allowed;
   }
 
@@ -180,24 +189,23 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    height: 2.375rem;
+    height: 2.25rem;
     padding: 0 0.875rem;
-    border-radius: 0.5rem;
-    border: 1px solid var(--border-strong);
+    border-radius: 0.375rem;
+    border: 1px solid var(--border-default);
     background-color: var(--bg-surface);
     color: var(--text-primary);
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
     font-weight: 500;
-    transition: background-color 150ms ease, border-color 150ms ease;
+    transition: background-color 120ms ease;
   }
 
   .btn-secondary:hover:not(:disabled) {
     background-color: var(--bg-subtle);
-    border-color: var(--text-muted);
   }
 
   .btn-secondary:disabled {
-    opacity: 0.5;
+    opacity: 0.45;
     cursor: not-allowed;
   }
 
@@ -206,14 +214,14 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    height: 2.375rem;
-    padding: 0 1rem;
-    border-radius: 0.5rem;
+    height: 2.25rem;
+    padding: 0 0.875rem;
+    border-radius: 0.375rem;
     background-color: var(--danger);
-    color: #ffffff;
-    font-size: 0.875rem;
+    color: var(--text-on-danger);
+    font-size: 0.8125rem;
     font-weight: 500;
-    transition: opacity 150ms ease;
+    transition: opacity 120ms ease;
   }
 
   .btn-danger:hover:not(:disabled) {
@@ -221,15 +229,15 @@
   }
 
   .btn-danger:disabled {
-    opacity: 0.5;
+    opacity: 0.45;
     cursor: not-allowed;
   }
 }
 
-/* Restrained scrollbars */
+/* Neutral scrollbars */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
 }
 
 ::-webkit-scrollbar-track {
@@ -237,12 +245,16 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(138, 132, 121, 0.3);
+  background: color-mix(in srgb, var(--text-muted) 28%, transparent);
+  border: 2px solid transparent;
+  background-clip: padding-box;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(138, 132, 121, 0.5);
+  background: color-mix(in srgb, var(--text-muted) 44%, transparent);
+  border: 2px solid transparent;
+  background-clip: padding-box;
 }
 
 /* React-PDF presentation */

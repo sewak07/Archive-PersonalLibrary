@@ -56,7 +56,7 @@ export default function SearchPage() {
   return (
     <div className="space-y-6">
       <div className="border-b border-[var(--border-default)] pb-5">
-        <h1 className="font-serif text-3xl font-medium tracking-tight text-[var(--text-primary)]">
+        <h1 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
           Search
         </h1>
         <p className="mt-1 text-sm text-[var(--text-secondary)]">
@@ -99,7 +99,7 @@ export default function SearchPage() {
       ) : (
         <div className="space-y-8">
           <section className="space-y-3">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+            <h2 className="text-[10px] font-medium tracking-[0.08em] text-[var(--text-muted)] uppercase">
               Documents ({docResults.length})
             </h2>
             {docResults.length > 0 ? (
@@ -111,21 +111,21 @@ export default function SearchPage() {
                     className="flex items-center justify-between gap-4 px-4 py-3.5 transition-colors hover:bg-[var(--bg-subtle)]/50"
                   >
                     <div className="flex min-w-0 items-start gap-3">
-                      <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[var(--border-default)] bg-[var(--bg-subtle)] text-[var(--accent)]">
-                        <FileText size={16} />
+                      <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded border border-[var(--border-default)] bg-[var(--bg-subtle)] text-[var(--text-muted)]">
+                        <FileText size={15} />
                       </div>
                       <div className="min-w-0">
-                        <div className="flex items-center gap-2 text-xs">
-                          <span className="font-medium text-[var(--accent)]">
+                        <div className="flex items-center gap-2 text-[11px]">
+                          <span className="font-medium tracking-wide text-[var(--text-muted)] uppercase">
                             {doc.category}
                           </span>
                           {doc.author && (
                             <span className="truncate text-[var(--text-muted)]">
-                              • {doc.author}
+                              · {doc.author}
                             </span>
                           )}
                         </div>
-                        <p className="mt-0.5 truncate font-serif text-base font-medium text-[var(--text-primary)]">
+                        <p className="mt-0.5 truncate text-[13px] font-medium text-[var(--text-primary)]">
                           {doc.title}
                         </p>
                         {doc.description && (
@@ -154,7 +154,7 @@ export default function SearchPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+            <h2 className="text-[10px] font-medium tracking-[0.08em] text-[var(--text-muted)] uppercase">
               Notes ({noteResults.length})
             </h2>
             {noteResults.length > 0 ? (
@@ -166,22 +166,22 @@ export default function SearchPage() {
                     className="flex items-center justify-between gap-4 px-4 py-3.5 transition-colors hover:bg-[var(--bg-subtle)]/50"
                   >
                     <div className="flex min-w-0 items-start gap-3">
-                      <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[var(--border-default)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]">
-                        <NotebookPen size={16} />
+                      <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded border border-[var(--border-default)] bg-[var(--bg-subtle)] text-[var(--text-muted)]">
+                        <NotebookPen size={15} />
                       </div>
                       <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-2 text-xs">
-                          <span className="font-medium text-[var(--accent)]">
+                        <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                          <span className="font-medium tracking-wide text-[var(--text-muted)] uppercase">
                             {note.category || "Note"}
                           </span>
                           {note.documentTitle && (
                             <span className="truncate text-[var(--text-muted)]">
-                              • {note.documentTitle}
+                              · {note.documentTitle}
                               {note.pageNumber ? ` (p. ${note.pageNumber})` : ""}
                             </span>
                           )}
                         </div>
-                        <p className="mt-0.5 truncate font-serif text-base font-medium text-[var(--text-primary)]">
+                        <p className="mt-0.5 truncate text-[13px] font-medium text-[var(--text-primary)]">
                           {note.title}
                         </p>
                         {note.content && (

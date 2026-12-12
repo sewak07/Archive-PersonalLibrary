@@ -43,9 +43,9 @@ function BookCoverHeader({ doc }) {
           loading="lazy"
         />
       ) : (
-        <div className="flex h-12 w-10 flex-col items-center justify-center rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)]">
-          <FileText size={18} strokeWidth={1.6} className="text-[var(--accent)]" />
-          <span className="mt-0.5 text-[8px] font-semibold tracking-wider text-[var(--text-muted)]">
+        <div className="flex h-12 w-10 flex-col items-center justify-center rounded border border-[var(--border-default)] bg-[var(--bg-surface)]">
+          <FileText size={18} strokeWidth={1.6} className="text-[var(--text-muted)]" />
+          <span className="mt-0.5 text-[8px] font-medium tracking-wider text-[var(--text-muted)]">
             PDF
           </span>
         </div>
@@ -62,7 +62,7 @@ function RecentRowThumb({ doc }) {
   );
 
   return (
-    <div className="flex h-11 w-9 shrink-0 items-center justify-center overflow-hidden rounded-md border border-[var(--border-default)] bg-[var(--bg-subtle)]">
+    <div className="flex h-11 w-9 shrink-0 items-center justify-center overflow-hidden rounded border border-[var(--border-default)] bg-[var(--bg-subtle)]">
       {coverUrl ? (
         <img
           src={coverUrl}
@@ -71,7 +71,7 @@ function RecentRowThumb({ doc }) {
           loading="lazy"
         />
       ) : (
-        <FileText size={16} strokeWidth={1.6} className="text-[var(--accent)]" />
+        <FileText size={16} strokeWidth={1.6} className="text-[var(--text-muted)]" />
       )}
     </div>
   );
@@ -102,12 +102,6 @@ export default function Overview() {
     }
   );
 
-  const today = new Intl.DateTimeFormat("en-US", {
-    weekday: "long",
-    month: "long",
-    day: "numeric",
-  }).format(new Date());
-
   const { stats, recentRead, recentlyAdded } = overviewData;
 
   const summaryItems = [
@@ -120,14 +114,14 @@ export default function Overview() {
   return (
     <div className="space-y-10">
       {/* Header */}
-      <section className="flex flex-col justify-between gap-4 border-b border-[var(--border-default)] pb-6 sm:flex-row sm:items-end">
+      <section className="flex flex-col justify-between gap-5 border-b border-[var(--border-default)] pb-6 sm:flex-row sm:items-end">
         <div>
-          <p className="text-xs font-medium text-[var(--text-muted)]">{today}</p>
-          <h1 className="mt-1 font-serif text-3xl font-medium tracking-tight text-[var(--text-primary)] sm:text-4xl">
+          <h1 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
             {getGreeting()}
           </h1>
-          <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
-            Your offline PDF library, reading progress, and study notes on this device.
+          <p className="mt-1.5 max-w-2xl text-sm text-[var(--text-secondary)]">
+            Your offline PDF library, reading progress, and study notes on this
+            device.
           </p>
         </div>
 
@@ -137,41 +131,35 @@ export default function Overview() {
             onClick={() => openUploadModal()}
             className="btn-primary"
           >
-            <Plus size={16} />
+            <Plus size={15} />
             Add PDF
           </button>
           <NavLink to="/documents" className="btn-secondary">
-            <Library size={15} className="text-[var(--text-secondary)]" />
+            <Library size={14} />
             Library
           </NavLink>
           <NavLink to="/bookmarks" className="btn-secondary">
-            <Bookmark size={15} className="text-[var(--text-secondary)]" />
+            <Bookmark size={14} />
             Bookmarks
           </NavLink>
         </div>
       </section>
 
-      {/* Unified Collection Summary Bar */}
+      {/* Collection Summary */}
       <section aria-label="Library statistics">
-        <div className="surface-card grid grid-cols-2 divide-y divide-[var(--border-default)] overflow-hidden sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+        <div className="surface-card grid grid-cols-2 divide-x divide-y divide-[var(--border-default)] overflow-hidden sm:grid-cols-4 sm:divide-y-0">
           {summaryItems.map((item) => (
             <NavLink
               key={item.label}
               to={item.to}
-              className="group flex flex-col justify-between px-5 py-4 transition-colors hover:bg-[var(--bg-subtle)]/60"
+              className="flex flex-col px-5 py-4 hover:bg-[var(--bg-subtle)]"
             >
-              <span className="text-xs font-medium text-[var(--text-secondary)]">
+              <span className="text-[11px] font-medium tracking-wide text-[var(--text-muted)] uppercase">
                 {item.label}
               </span>
-              <div className="mt-2 flex items-baseline justify-between">
-                <span className="font-serif text-2xl font-medium tabular-nums text-[var(--text-primary)]">
-                  {loading ? "—" : item.value}
-                </span>
-                <ArrowRight
-                  size={14}
-                  className="text-[var(--text-muted)] transition-colors group-hover:text-[var(--accent)]"
-                />
-              </div>
+              <span className="mt-1.5 text-xl font-semibold tabular-nums text-[var(--text-primary)]">
+                {loading ? "—" : item.value}
+              </span>
             </NavLink>
           ))}
         </div>
@@ -181,16 +169,16 @@ export default function Overview() {
       <section className="space-y-4">
         <div className="flex items-baseline justify-between gap-4">
           <div>
-            <h2 className="font-serif text-2xl font-medium text-[var(--text-primary)]">
+            <h2 className="text-lg font-semibold tracking-tight text-[var(--text-primary)]">
               Continue reading
             </h2>
-            <p className="mt-0.5 text-sm text-[var(--text-secondary)]">
+            <p className="mt-0.5 text-[13px] text-[var(--text-secondary)]">
               Resume from your last saved page.
             </p>
           </div>
           <NavLink
             to="/recent"
-            className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-[var(--accent)] hover:underline"
+            className="inline-flex shrink-0 items-center gap-1 text-[13px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
           >
             All history
             <ArrowRight size={13} />
@@ -208,19 +196,19 @@ export default function Overview() {
               <NavLink
                 key={book.id}
                 to={`/reader/${book.id}?page=${book.currentPage}`}
-                className="surface-card flex flex-col overflow-hidden transition-colors hover:border-[var(--border-strong)]"
+                className="surface-card flex flex-col overflow-hidden"
               >
                 <BookCoverHeader doc={book} />
                 <div className="flex flex-1 flex-col p-4">
-                  <span className="text-[11px] font-medium text-[var(--accent)]">
+                  <span className="text-[10px] font-medium tracking-[0.08em] text-[var(--text-muted)] uppercase">
                     {book.category}
                   </span>
-                  <h3 className="mt-1 line-clamp-2 font-serif text-lg font-medium leading-snug text-[var(--text-primary)]">
+                  <h3 className="mt-1.5 line-clamp-2 text-[15px] font-medium leading-snug text-[var(--text-primary)]">
                     {book.title}
                   </h3>
 
-                  <div className="mt-auto pt-4">
-                    <div className="mb-1.5 flex items-center justify-between text-xs tabular-nums text-[var(--text-secondary)]">
+                  <div className="mt-auto pt-5">
+                    <div className="mb-2 flex items-center justify-between text-xs tabular-nums text-[var(--text-secondary)]">
                       <span>
                         Page {book.currentPage} of{" "}
                         {book.totalPages > 0 ? book.totalPages : "—"}
@@ -229,9 +217,9 @@ export default function Overview() {
                         {book.progressPercent}%
                       </span>
                     </div>
-                    <div className="h-1.5 overflow-hidden rounded-full bg-[var(--bg-subtle)]">
+                    <div className="h-1 overflow-hidden rounded-full bg-[var(--bg-subtle)]">
                       <div
-                        className="h-full rounded-full bg-[var(--accent)]"
+                        className="h-full rounded-full bg-[var(--text-primary)]"
                         style={{ width: `${book.progressPercent}%` }}
                       />
                     </div>
@@ -263,16 +251,16 @@ export default function Overview() {
       <section className="space-y-4">
         <div className="flex items-baseline justify-between gap-4">
           <div>
-            <h2 className="font-serif text-2xl font-medium text-[var(--text-primary)]">
+            <h2 className="text-lg font-semibold tracking-tight text-[var(--text-primary)]">
               Recently added
             </h2>
-            <p className="mt-0.5 text-sm text-[var(--text-secondary)]">
+            <p className="mt-0.5 text-[13px] text-[var(--text-secondary)]">
               Latest uploads stored locally.
             </p>
           </div>
           <NavLink
             to="/recently-added"
-            className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-[var(--accent)] hover:underline"
+            className="inline-flex shrink-0 items-center gap-1 text-[13px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
           >
             View all
             <ArrowRight size={13} />
@@ -285,17 +273,17 @@ export default function Overview() {
               <NavLink
                 key={doc.id}
                 to={`/reader/${doc.id}`}
-                className="flex items-center justify-between gap-4 px-4 py-3 transition-colors hover:bg-[var(--bg-subtle)]/60"
+                className="flex items-center justify-between gap-4 px-4 py-3 hover:bg-[var(--bg-subtle)]"
               >
-                <div className="flex min-w-0 items-center gap-3.5">
+                <div className="flex min-w-0 items-center gap-3">
                   <RecentRowThumb doc={doc} />
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-medium text-[var(--text-primary)]">
+                    <p className="truncate text-[13px] font-medium text-[var(--text-primary)]">
                       {doc.title}
                     </p>
                     <p className="mt-0.5 truncate text-xs text-[var(--text-secondary)]">
                       {doc.category}
-                      {doc.author ? ` • ${doc.author}` : ""}
+                      {doc.author ? ` · ${doc.author}` : ""}
                     </p>
                   </div>
                 </div>
@@ -305,7 +293,6 @@ export default function Overview() {
                     {formatFileSize(doc.fileSize)}
                   </span>
                   <span>{formatDate(doc.createdAt)}</span>
-                  <ArrowRight size={14} className="text-[var(--text-muted)]" />
                 </div>
               </NavLink>
             ))}

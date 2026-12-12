@@ -123,7 +123,7 @@ function NoteEditor({ note, documents, onRequestDelete }) {
           onChange={(e) => updateField(setDraftTitle)(e.target.value)}
           placeholder="Note title"
           aria-label="Note title"
-          className="w-full border-none bg-transparent font-serif text-2xl font-medium text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+          className="w-full border-none bg-transparent text-xl font-semibold tracking-tight text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
         />
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -288,7 +288,7 @@ export default function NotesPage() {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 border-b border-[var(--border-default)] pb-5 sm:flex-row sm:items-end">
         <div>
-          <h1 className="font-serif text-3xl font-medium tracking-tight text-[var(--text-primary)]">
+          <h1 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
             Notes
           </h1>
           <p className="mt-1 text-sm text-[var(--text-secondary)]">
@@ -325,7 +325,7 @@ export default function NotesPage() {
         <div
           role="tablist"
           aria-label="Filter notes by category"
-          className="inline-flex w-fit rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)] p-0.5"
+          className="inline-flex w-fit rounded-md border border-[var(--border-default)] bg-[var(--bg-subtle)] p-0.5"
         >
           {["All", ...PDF_CATEGORIES].map((cat) => {
             const active = categoryFilter === cat;
@@ -336,9 +336,9 @@ export default function NotesPage() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setCategoryFilter(cat)}
-                className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
+                className={`rounded px-2.5 py-1 text-xs font-medium ${
                   active
-                    ? "bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs"
+                    ? "bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-sm"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 }`}
               >
@@ -395,14 +395,14 @@ export default function NotesPage() {
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2 text-[11px]">
-                      <span className="font-medium text-[var(--accent)]">
+                      <span className="font-medium tracking-wide text-[var(--text-muted)] uppercase">
                         {note.category || "Learning"}
                       </span>
                       <span className="text-[var(--text-muted)]">
                         {formatRelativeDate(note.updatedAt)}
                       </span>
                     </div>
-                    <h2 className="mt-1 truncate font-serif text-base font-medium text-[var(--text-primary)]">
+                    <h2 className="mt-1 truncate text-[13px] font-medium text-[var(--text-primary)]">
                       {note.title || "Untitled Note"}
                     </h2>
                     {note.documentTitle && (
